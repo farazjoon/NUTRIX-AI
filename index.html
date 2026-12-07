@@ -1,186 +1,83 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NUTRIX AI</title>
+<meta name="theme-color" content="#091226">
+<title>NUTRIX AI | تغذیه هوشمند</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d18;color:#f1f5ff;font-family:Tahoma,Arial,sans-serif}
-header{padding:25px 18px;background:linear-gradient(130deg,#102b55,#07101f);text-align:center;border-bottom:1px solid #20385d}
-header h1{margin:0;color:#43a5ff;font-size:30px;letter-spacing:2px}
-header p{color:#b4c8e8;font-size:13px}
-main{max-width:760px;margin:22px auto;padding:0 14px}
-.card{background:#111c2e;border:1px solid #243955;border-radius:17px;padding:18px;margin-bottom:16px}
-h2{font-size:17px;margin:0 0 15px;color:#75baff}
-input,button{font-family:inherit}
-input{width:100%;padding:14px;background:#081323;border:1px solid #2b4568;border-radius:10px;color:white;font-size:15px;margin:6px 0 12px}
-button{border:0;border-radius:10px;padding:13px 18px;background:#1686ed;color:white;font-size:15px;font-weight:bold;cursor:pointer}
-button:hover{background:#0871d2}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:#0b1729;border-radius:12px;padding:14px 7px;text-align:center}
-.stat strong{display:block;font-size:22px;color:#55adff;margin-bottom:7px}
-.stat span{font-size:12px;color:#b6c8df}
-.food{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #263850}
-.food:last-child{border:0}
-.food small{display:block;color:#9eb3ce;margin-top:5px}
-.delete{background:#8c3040;padding:8px 11px;font-size:12px}
-.hint{font-size:12px;color:#a8bad2;line-height:1.9}
-#message{color:#ffcf70;font-size:13px;margin-top:10px}
-footer{text-align:center;color:#7187a6;padding:20px;font-size:12px}
-@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#08101f;--panel:rgba(17,29,52,.88);--line:rgba(150,185,235,.16);--text:#f4f7ff;--muted:#a8b8d2;--blue:#69b8ff;--cyan:#62e5df;--shadow:0 18px 50px rgba(0,0,0,.24)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 8%,rgba(27,103,181,.25),transparent 30%),radial-gradient(ellipse at 88% 20%,rgba(113,64,180,.17),transparent 28%),var(--bg);color:var(--text);font-family:'Vazirmatn',Tahoma,Arial,sans-serif;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:-1;width:340px;height:340px;border-radius:50%;filter:blur(75px);opacity:.18;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}body:before{background:#167de2;top:15%;left:-170px}body:after{background:#8c4ac9;bottom:2%;right:-180px;animation-delay:-8s}
+@keyframes drift{to{transform:translate(65px,-45px) scale(1.2)}}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes shine{0%{background-position:0 0}100%{background-position:220% 0}}@keyframes spin{to{transform:rotate(360deg)}}
+header{position:relative;padding:34px 18px 28px;text-align:center;overflow:hidden;background:linear-gradient(125deg,rgba(16,49,91,.93),rgba(17,20,54,.88));border-bottom:1px solid var(--line)}header:before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 25%,rgba(255,255,255,.06) 48%,transparent 68%);background-size:220% 100%;animation:shine 8s linear infinite}
+.brand{position:relative;display:inline-flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#45c2ff,#7968ff);box-shadow:0 8px 26px rgba(53,142,255,.3);font-size:25px;animation:float 4s ease-in-out infinite}header h1{margin:0;color:#eaf5ff;font-size:clamp(27px,5vw,39px);font-weight:900;letter-spacing:1px}header h1 span{color:#69caff}header p{position:relative;color:#c0d8f6;margin:11px 0 0;font-size:13px}.tagline{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:7px 13px;border:1px solid rgba(124,204,255,.2);border-radius:30px;background:rgba(12,30,58,.5);font-size:11px;color:#c6e7ff}
+main{width:min(1040px,100%);margin:24px auto 50px;padding:0 16px}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow);backdrop-filter:blur(18px);animation:rise .55s both;transition:transform .25s,border-color .25s}.card:hover{border-color:rgba(105,184,255,.32);transform:translateY(-2px)}.profile-card{grid-column:span 5}.summary-card{grid-column:span 7}.search-card,.diary-card{grid-column:1/-1}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.section-title{display:flex;align-items:center;gap:10px;margin:0;font-size:17px;font-weight:800}.section-icon{width:37px;height:37px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(73,171,255,.2),rgba(132,106,255,.18));font-size:18px}.sub{font-size:12px;color:var(--muted);line-height:1.9;margin:6px 0 0}.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(98,229,223,.22);color:#9ff4e8;background:rgba(37,156,151,.1);border-radius:30px;padding:6px 10px;font-size:11px;white-space:nowrap}
+.button{border:0;border-radius:13px;padding:12px 17px;color:#061326;font-family:inherit;font-weight:800;font-size:13px;background:linear-gradient(115deg,#77d4ff,#79a8ff 55%,#c4a4ff);box-shadow:0 8px 22px rgba(68,155,255,.2);cursor:pointer;transition:transform .18s,filter .18s}.button:hover{transform:translateY(-2px);filter:brightness(1.08)}.button:active{transform:scale(.98)}.button.secondary{color:#d8eaff;background:#1a3152;border:1px solid var(--line);box-shadow:none}.button.ghost{color:#afd9ff;background:rgba(67,145,225,.12);border:1px solid rgba(105,184,255,.22);box-shadow:none}.button.danger{color:#ffd8df;background:rgba(181,57,86,.18);border:1px solid rgba(255,115,142,.18);box-shadow:none}.button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}label{font-size:12px;color:#c2d1e8}input,select{width:100%;min-width:0;padding:12px 13px;background:rgba(6,16,32,.78);border:1px solid rgba(145,179,224,.2);border-radius:12px;color:var(--text);font-family:inherit;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s}input:focus,select:focus{border-color:#65baff;box-shadow:0 0 0 3px rgba(85,169,255,.12)}input::placeholder{color:#7085a4}input[type=radio]{width:auto;accent-color:#69b8ff}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}.profile-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:right}.profile-fields{display:none;margin-top:17px;padding-top:16px;border-top:1px solid var(--line);animation:rise .3s both}.profile-fields.open{display:block}.radio-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}.radio-option{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(7,18,35,.55);font-size:12px;color:#d9e8ff;cursor:pointer}.level-list{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0 14px}.level-option{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(7,18,35,.5);border:1px solid var(--line);font-size:12px;cursor:pointer}.level-option:has(input:checked){border-color:rgba(105,184,255,.65);background:rgba(52,127,205,.17)}
+.result-panel{display:none;margin-top:15px;padding:14px;border:1px solid rgba(99,199,255,.2);border-radius:15px;background:linear-gradient(120deg,rgba(27,73,118,.2),rgba(73,50,123,.14));animation:rise .35s both}.result-panel.show{display:block}.bmi-value{font-size:31px;font-weight:900;color:#83d8ff;letter-spacing:.5px}.advice{font-size:12px;line-height:1.9;color:#cadbf1;margin:7px 0 0}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.stat{position:relative;overflow:hidden;background:rgba(7,18,36,.66);border:1px solid rgba(137,176,223,.12);border-radius:16px;padding:14px 8px;text-align:center;transition:transform .2s}.stat:hover{transform:translateY(-4px)}.stat:after{content:"";position:absolute;inset:auto 10% 0;height:2px;border-radius:5px;background:linear-gradient(90deg,transparent,#64c9ff,transparent)}.stat strong{display:block;font-size:clamp(19px,2.4vw,27px);font-weight:900;color:#83caff;direction:ltr}.stat:nth-child(2) strong{color:#8ce5c0}.stat:nth-child(3) strong{color:#ffd27d}.stat:nth-child(4) strong{color:#e1a8ff}.stat:nth-child(5) strong{color:#81ddd8}.stat span{display:block;margin-top:7px;font-size:11px;color:var(--muted)}.goal-row{display:flex;justify-content:space-between;gap:10px;margin-top:17px;font-size:11px;color:var(--muted)}.progress{height:8px;border-radius:20px;background:#1d2b43;overflow:hidden;margin-top:8px}.progress>span{display:block;height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#61d7db,#68aaff,#ba9bff);transition:width .6s ease}
+.search-row{display:grid;grid-template-columns:1fr auto;gap:10px}.search-help{font-size:11px;color:var(--muted);line-height:1.9;margin-top:10px}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.food-result{padding:14px;border-radius:15px;background:rgba(7,18,35,.65);border:1px solid var(--line);animation:rise .35s both}.food-result h3{margin:0 0 5px;font-size:13px;line-height:1.7}.source{font-size:10px;color:#91caff;margin-bottom:7px}.nutrient-mini{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}.nutrient-mini span{font-size:10px;color:#b9c9df;background:#1a2b45;border-radius:7px;padding:5px 7px;direction:ltr}.result-actions{display:flex;align-items:center;gap:9px;justify-content:space-between}.muted{color:var(--muted)}.selected{display:none;margin-top:15px;padding:15px;border-radius:16px;border:1px solid rgba(98,229,223,.22);background:rgba(33,130,130,.09)}.selected.show{display:block;animation:rise .3s both}.amount-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;margin-top:12px}.status{font-size:12px;line-height:1.9;color:#a8c9e8;margin-top:12px}
+.entries{display:grid;gap:9px}.entry{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:13px 14px;background:rgba(7,18,35,.62);border:1px solid var(--line);border-radius:14px;animation:rise .3s both}.entry strong{font-size:13px}.entry small{display:block;color:var(--muted);font-size:11px;margin-top:5px;line-height:1.8}.entry .macros{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}.entry .macros span{font-size:10px;color:#bcd3ec}.diary-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.date-field{max-width:180px}.empty{text-align:center;padding:28px 14px;color:#90a4c1;border:1px dashed rgba(145,179,224,.2);border-radius:15px;font-size:12px;line-height:2}.warning{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,197,101,.08);border:1px solid rgba(255,197,101,.16);color:#f4d59e;font-size:11px;line-height:1.9}footer{text-align:center;color:#7187a6;padding:8px 15px 35px;font-size:11px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);padding:11px 17px;border-radius:30px;background:#e4f4ff;color:#10243e;box-shadow:var(--shadow);font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:10;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.loading{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle}
+@media(max-width:780px){.profile-card,.summary-card{grid-column:1/-1}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:520px){main{padding:0 11px;margin-top:15px}.card{padding:16px;border-radius:18px}.form-grid{grid-template-columns:1fr 1fr}.results{grid-template-columns:1fr}.search-row{grid-template-columns:1fr}.search-row .button{width:100%}.diary-top{align-items:flex-start;flex-direction:column}.date-field{max-width:none;width:100%}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:last-child{grid-column:span 2}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<header>
-<h1>NUTRIX AI</h1>
-<p>دستیار هوشمند تغذیه و تناسب اندام</p>
-</header>
-<main>
-<section class="card">
-<h2>👤 اطلاعات و هدف روزانه</h2>
-<label>هدف کالری روزانه</label>
-<input id="target" type="number" placeholder="مثلاً 3000">
-<button onclick="saveTarget()">ذخیره هدف</button>
-<p class="hint">هدف کالری را می‌توانی متناسب با برنامه غذایی خودت وارد کنی.</p>
-</section>
-
-<section class="card">
-<h2>📊 آمار امروز</h2>
-<div class="stats">
-<div class="stat"><strong id="calories">0</strong><span>کالری</span></div>
-<div class="stat"><strong id="protein">0</strong><span>پروتئین (گرم)</span></div>
-<div class="stat"><strong id="remaining">—</strong><span>کالری باقی‌مانده</span></div>
-</div>
-<p id="message"></p>
-</section>
-
-<section class="card">
-<h2>🍽️ ثبت غذای جدید</h2>
-<input id="foodInput" placeholder="مثلاً: 2 عدد تخم مرغ یا 150 گرم مرغ">
-<button onclick="addFood()">محاسبه و ثبت غذا</button>
-<p class="hint">نمونه‌ها: ۲ عدد تخم مرغ، ۱۵۰ گرم سینه مرغ، ۱۰۰ گرم برنج پخته، ۱ لیوان شیر، ۱ عدد موز</p>
-</section>
-
-<section class="card">
-<h2>🧾 غذاهای ثبت‌شده امروز</h2>
-<div id="foodList"><p class="hint">هنوز غذایی ثبت نشده است.</p></div>
-<button onclick="clearFoods()" style="background:#8c3040;margin-top:12px">پاک کردن اطلاعات امروز</button>
-</section>
-</main>
-<footer>NUTRIX AI · تغذیه آگاهانه، عملکرد بهتر</footer>
-
+<header><div class="brand"><div class="logo">✦</div><h1>NUTRIX <span>AI</span></h1></div><p>همراه هوشمند ثبت تغذیه، شناخت بدن و پیگیری فعالیت</p><div class="tagline">🌱 آگاهانه ثبت کن، هوشمندانه پیش برو</div></header>
+<main><div class="grid">
+<section class="card profile-card"><div class="section-head"><h2 class="section-title"><span class="section-icon">👤</span> پروفایل و آنالیز بدن</h2><span class="pill">شخصی‌سازی</span></div><p class="sub">اطلاعات پایه‌ات را ثبت کن تا BMI و توصیه‌های متناسب با میزان فعالیتت نمایش داده شود.</p><button class="button profile-toggle" id="profileToggle" type="button"><span>باز کردن پروفایل</span><span id="profileArrow">⌄</span></button>
+<div class="profile-fields" id="profileFields"><div class="form-grid"><div class="field"><label for="age">سن (سال)</label><input id="age" type="number" min="1" max="110" placeholder="مثلاً 17"></div><div class="field"><label for="height">قد (سانتی‌متر)</label><input id="height" type="number" min="50" max="250" placeholder="مثلاً 180"></div><div class="field"><label for="weight">وزن (کیلوگرم)</label><input id="weight" type="number" min="10" max="400" step=".1" placeholder="مثلاً 72"></div></div>
+<div class="field"><label>آیا ورزشکار هستی؟</label><div class="radio-row"><label class="radio-option"><input type="radio" name="athlete" value="no" checked> خیر</label><label class="radio-option"><input type="radio" name="athlete" value="yes"> بله</label></div></div>
+<div id="levelWrap" style="display:none"><label>در چه سطحی ورزش می‌کنی؟</label><div class="level-list"><label class="level-option"><input type="radio" name="level" value="1"><span>۱. مبتدی — ۱ تا ۲ جلسه در هفته</span></label><label class="level-option"><input type="radio" name="level" value="2"><span>۲. ورزشکار — ۲ تا ۳ جلسه در هفته</span></label><label class="level-option"><input type="radio" name="level" value="3"><span>۳. ورزشکار حرفه‌ای — ۳ تا ۵ جلسه در هفته</span></label><label class="level-option"><input type="radio" name="level" value="4"><span>۴. ورزشکار فوق‌حرفه‌ای — ۵ تا ۷ جلسه در هفته</span></label><label class="level-option"><input type="radio" name="level" value="5"><span>۵. Legendary 🏆 — بیشتر از ۷ جلسه در هفته</span></label></div></div><button class="button" id="saveProfile" type="button">ذخیره پروفایل</button><div class="result-panel" id="profileResult"></div></div><div id="profileSummary" class="sub" style="margin-top:13px">هنوز پروفایلی ذخیره نشده است.</div></section>
+<section class="card summary-card"><div class="section-head"><h2 class="section-title"><span class="section-icon">📊</span> خلاصه تغذیه</h2><span class="pill" id="summaryDate">امروز</span></div><div class="stats"><div class="stat"><strong id="totalCalories">0</strong><span>کالری · kcal</span></div><div class="stat"><strong id="totalProtein">0</strong><span>پروتئین · g</span></div><div class="stat"><strong id="totalCarbs">0</strong><span>کربوهیدرات · g</span></div><div class="stat"><strong id="totalFat">0</strong><span>چربی · g</span></div><div class="stat"><strong id="totalFiber">—</strong><span>فیبر · g</span></div></div><div class="field" style="margin-top:16px"><label for="calorieGoal">هدف کالری روزانه (اختیاری)</label><input id="calorieGoal" type="number" min="1" placeholder="در صورت داشتن هدف مشخص، وارد کن"></div><div class="goal-row"><span>مجموع کالری ثبت‌شده</span><span id="goalText">هدف تعیین نشده</span></div><div class="progress"><span id="goalProgress"></span></div><p class="sub">این بخش فقط غذاهای ثبت‌شده را جمع می‌زند؛ هدف کالری، نسخه پزشکی یا توصیه کاهش وزن نیست.</p></section>
+<section class="card search-card"><div class="section-head"><h2 class="section-title"><span class="section-icon">🥑</span> جست‌وجوی غذا و محاسبه مواد مغذی</h2><span class="pill">جست‌وجوی آنلاین</span></div><p class="sub">غذا را با نام و در صورت تمایل مقدارش بنویس؛ مثلاً «۱۰۰ گرم سویا»، «عدس پخته» یا «Greek yogurt». سپس نتیجه درست را انتخاب کن.</p><div class="search-row" style="margin-top:15px"><input id="foodQuery" type="search" placeholder="نام غذا را وارد کن؛ مثلاً ۱۰۰ گرم سویا"><button class="button" id="searchButton" type="button">🔎 جست‌وجوی غذا</button></div><div class="search-help">برای جلوگیری از محاسبه اشتباه، غذای خام و پخته یا انواع متفاوت یک ماده غذایی جداگانه نمایش داده می‌شوند. مقدار پیش‌فرض ۱۰۰ گرم است و می‌توانی آن را عوض کنی.</div><div id="searchStatus" class="status" aria-live="polite"></div><div id="searchResults" class="results"></div><div id="selectedFood" class="selected"><div id="selectedName"></div><div id="selectedMacros" class="nutrient-mini"></div><div class="amount-row"><div class="field"><label for="foodAmount">مقدار مصرف (گرم)</label><input id="foodAmount" type="number" min="0.1" max="10000" step=".1" value="100"></div><button class="button" id="addSelected" type="button">افزودن به دفتر غذا</button></div><p class="search-help">ارزش غذایی انتخاب‌شده برای هر ۱۰۰ گرم است؛ مقدار نهایی بر اساس وزن واردشده محاسبه می‌شود.</p></div><div class="warning">داده‌ها از پایگاه USDA FoodData Central و محصولات ثبت‌شده در Open Food Facts دریافت می‌شوند. پوشش جهانی کامل نیست و ممکن است بعضی غذاها یا مقادیر غذایی در منابع موجود نباشند. داده ناقص به‌عنوان صفر یا عدد حدسی ثبت نمی‌شود.</div></section>
+<section class="card diary-card"><div class="diary-top"><div><h2 class="section-title"><span class="section-icon">🧾</span> دفتر غذایی</h2><p class="sub">ثبت‌ها در همین مرورگر ذخیره می‌شوند و می‌توانی روزهای قبل را ببینی.</p></div><div class="field date-field"><label for="diaryDate">انتخاب تاریخ</label><input id="diaryDate" type="date"></div></div><div id="foodEntries" class="entries"><div class="empty">هنوز غذایی برای این روز ثبت نشده است 🌿</div></div><div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="button danger" id="clearDay" type="button">پاک کردن ثبت‌های این روز</button></div></section>
+</div></main><footer>NUTRIX AI · اطلاعات تغذیه‌ای برای آگاهی و پیگیری روزانه</footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const foods = [
- {names:["تخم مرغ","تخم‌مرغ","تخممرغ","egg","eggs"],cal:72,pro:6.3,unit:"عدد"},
- {names:["سینه مرغ","مرغ","chicken"],cal:165,pro:31,unit:"گرم",base:100},
- {names:["برنج پخته","برنج","rice"],cal:130,pro:2.7,unit:"گرم",base:100},
- {names:["سیب زمینی","سیب‌زمینی","سیبزمینی","potato"],cal:130,pro:3,unit:"عدد"},
- {names:["شیر","milk"],cal:61,pro:3.2,unit:"میلی‌لیتر",base:100},
- {names:["موز","banana"],cal:105,pro:1.3,unit:"عدد"},
- {names:["نان لواش","لواش"],cal:75,pro:2.5,unit:"ورق"},
- {names:["ماست یونانی","ماست یونانی پرپروتئین"],cal:59,pro:10,unit:"گرم",base:100},
- {names:["تن ماهی","تن"],cal:190,pro:42,unit:"قوطی"},
- {names:["سیب"],cal:95,pro:0.5,unit:"عدد"},
- {names:["بادام زمینی","بادام‌زمینی"],cal:567,pro:25.8,unit:"گرم",base:100},
- {names:["جو دوسر","جوپرک","جو پرک"],cal:389,pro:16.9,unit:"گرم",base:100}
-];
-
-let entries = JSON.parse(localStorage.getItem("nutrix_entries") || "[]");
-let target = Number(localStorage.getItem("nutrix_target") || 0);
-document.getElementById("target").value = target || "";
-
-function normalize(s){
- return s.toLowerCase().replace(/[ي]/g,"ی").replace(/[ك]/g,"ک")
- .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
- .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
- .replace(/‌/g," ").trim();
-}
-
-function saveTarget(){
- target = Number(document.getElementById("target").value);
- if(target<=0){alert("یک هدف کالری معتبر وارد کن.");return;}
- localStorage.setItem("nutrix_target",target);
- render();
- alert("هدف روزانه ذخیره شد.");
-}
-
-function addFood(){
- const raw = document.getElementById("foodInput").value.trim();
- if(!raw){alert("نام غذا را وارد کن.");return;}
- const text = normalize(raw);
- const found = foods
-  .map(f=>({f,match:f.names.map(normalize).sort((a,b)=>b.length-a.length).find(n=>text.includes(n))}))
-  .filter(x=>x.match)
-  .sort((a,b)=>b.match.length-a.match.length)[0];
-
- if(!found){
-  alert("این غذا در بانک اطلاعاتی فعلی نیست. لطفاً نام غذا را دقیق‌تر وارد کن.");
-  return;
- }
-
- const f=found.f;
- const numberMatch=text.match(/\d+(?:\.\d+)?/);
- let amount=numberMatch?Number(numberMatch[0]):1;
- const hasGram=/گرم|g\b/.test(text);
- const hasMl=/میلی لیتر|میلیلیتر|ml\b/.test(text);
-
- let multiplier=amount;
- if(f.base){
-  multiplier=hasGram||hasMl ? amount/f.base : amount;
- }else if(hasGram||hasMl){
-  alert("برای این غذا مقدار را به صورت تعداد یا واحد معمول وارد کن.");
-  return;
- }
-
- const cal=Math.round(f.cal*multiplier);
- const pro=Number((f.pro*multiplier).toFixed(1));
- entries.push({name:raw,cal,pro});
- localStorage.setItem("nutrix_entries",JSON.stringify(entries));
- document.getElementById("foodInput").value="";
- render();
-}
-
-function removeFood(i){
- entries.splice(i,1);
- localStorage.setItem("nutrix_entries",JSON.stringify(entries));
- render();
-}
-
-function clearFoods(){
- if(!confirm("تمام غذاهای ثبت‌شده امروز پاک شوند؟"))return;
- entries=[];
- localStorage.setItem("nutrix_entries",JSON.stringify(entries));
- render();
-}
-
-function render(){
- const totalCal=entries.reduce((s,x)=>s+x.cal,0);
- const totalPro=entries.reduce((s,x)=>s+x.pro,0);
- document.getElementById("calories").textContent=totalCal;
- document.getElementById("protein").textContent=totalPro.toFixed(1);
- document.getElementById("remaining").textContent=target?Math.max(0,target-totalCal):"—";
- document.getElementById("message").textContent=target&&totalCal>target?
- "⚠️ کالری ثبت‌شده از هدف روزانه بیشتر شده است.": "";
-
- const list=document.getElementById("foodList");
- if(!entries.length){
-  list.innerHTML='<p class="hint">هنوز غذایی ثبت نشده است.</p>';
-  return;
- }
- list.innerHTML=entries.map((x,i)=>`
- <div class="food">
-  <div><b>${escapeHTML(x.name)}</b>
-  <small>${x.cal} کالری · ${x.pro} گرم پروتئین</small></div>
-  <button class="delete" onclick="removeFood(${i})">حذف</button>
- </div>`).join("");
-}
-
-function escapeHTML(s){
- return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-render();
+'use strict';
+const $=id=>document.getElementById(id);
+const STORE={profile:'nutrix_profile_v2',goal:'nutrix_goal_v2',diary:'nutrix_diary_'};
+const LEVELS={1:{name:'مبتدی',advice:'روی یادگیری تکنیک درست، منظم‌بودن و افزایش تدریجی فعالیت تمرکز کن. بین تمرین‌ها فرصت استراحت بگذار و وعده‌های متنوع و منظم داشته باش.'},2:{name:'ورزشکار',advice:'در کنار ۲ تا ۳ جلسه تمرین، وعده‌های متنوع شامل منابع کربوهیدرات، پروتئین، میوه و سبزیجات داشته باش. خواب، آب‌رسانی و روزهای سبک را فراموش نکن.'},3:{name:'ورزشکار حرفه‌ای',advice:'با ۳ تا ۵ جلسه تمرین، برنامه‌ریزی ریکاوری اهمیت زیادی دارد. دریافت کافی و متنوع غذا، کربوهیدرات برای انرژی تمرین و منابع پروتئینی در وعده‌ها را در نظر بگیر.'},4:{name:'ورزشکار فوق‌حرفه‌ای',advice:'۵ تا ۷ جلسه فعالیت در هفته می‌تواند فشار تمرینی زیادی ایجاد کند. برنامه تمرین و استراحت را با مربی واجد صلاحیت هماهنگ کن و خستگی مداوم را نادیده نگیر.'},5:{name:'Legendary',advice:'بیش از ۷ جلسه در هفته یعنی حجم فعالیت بالاست؛ جلسات بیشتر لزوماً نتیجه بهتر نمی‌دهد. ریکاوری، تنوع شدت تمرین و نظارت مربی واجد صلاحیت ضروری است.'}};
+let activeDate=localDate(),entries=[],searchItems=[],selectedItem=null,toastTimer=null;
+function localDate(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function read(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
+function write(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){showToast('ذخیره‌سازی مرورگر در دسترس نیست.');return false}}
+function norm(s){return String(s||'').toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/‌/g,' ').replace(/\s+/g,' ').trim()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function getEntries(date){const v=read(STORE.diary+date,null);if(Array.isArray(v))return v;if(date===localDate()){const old=read('nutrix_entries',null);if(Array.isArray(old)){const migrated=old.map(x=>({name:x.name||'غذای قبلی',amount:null,source:'ثبت قدیمی',cal:num(x.cal),protein:num(x.pro),carbs:null,fat:null,fiber:null}));write(STORE.diary+date,migrated);return migrated}}return[]}
+function saveEntries(){write(STORE.diary+activeDate,entries)}
+function athlete(){return document.querySelector('input[name="athlete"]:checked')?.value||'no'}
+function setProfile(p){$('age').value=p.age||'';$('height').value=p.height||'';$('weight').value=p.weight||'';const a=document.querySelector('input[name="athlete"][value="'+p.athlete+'"]');if(a)a.checked=true;if(p.level){const l=document.querySelector('input[name="level"][value="'+p.level+'"]');if(l)l.checked=true}$('levelWrap').style.display=p.athlete==='yes'?'block':'none';$('profileSummary').textContent=p.age+' سال · '+p.height+' سانتی‌متر · '+p.weight+' کیلوگرم'+(p.athlete==='yes'?' · '+(LEVELS[p.level]?.name||'ورزشکار'):' · بدون فعالیت ورزشی منظم');showProfileResult(p)}
+function showProfileResult(p){const box=$('profileResult');if(!p||!p.height||!p.weight)return;const bmi=p.weight/Math.pow(p.height/100,2);const bmiNote=p.age<18?'برای افراد زیر ۱۸ سال، تفسیر BMI به نمودار رشد متناسب با سن و جنس نیاز دارد؛ اینجا فقط عدد خام نمایش داده می‌شود.':'BMI فقط یک شاخص غربالگری است و به‌تنهایی وضعیت سلامت یا ترکیب بدن را مشخص نمی‌کند.';const rec=p.athlete==='yes'?(LEVELS[p.level]?.advice||'سطح فعالیت را انتخاب کن.'):'فعالیت بدنی را متناسب با شرایطت و به‌تدریج پیش ببر؛ استراحت و تغذیه متنوع هم مهم‌اند.';box.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div><div class="muted" style="font-size:11px">شاخص توده بدنی (BMI)</div><div class="bmi-value">'+bmi.toFixed(1)+'</div></div><div style="font-size:30px">🧭</div></div><p class="advice">'+esc(bmiNote)+'</p><div class="advice" style="border-top:1px solid var(--line);padding-top:9px;margin-top:9px"><b style="color:#9edcff">توصیه فعالیت:</b> '+esc(rec)+'</div>';box.classList.add('show')}
+$('profileToggle').addEventListener('click',()=>{const open=$('profileFields').classList.toggle('open');$('profileArrow').textContent=open?'⌃':'⌄';$('profileToggle').querySelector('span').textContent=open?'بستن پروفایل':'باز کردن پروفایل'});
+document.querySelectorAll('input[name="athlete"]').forEach(r=>r.addEventListener('change',()=>{$('levelWrap').style.display=athlete()==='yes'?'block':'none';if(athlete()==='no')document.querySelectorAll('input[name="level"]').forEach(x=>x.checked=false)}));
+$('saveProfile').addEventListener('click',()=>{const age=Number($('age').value),height=Number($('height').value),weight=Number($('weight').value),a=athlete();if(!age||age<1||age>110||!height||height<50||height>250||!weight||weight<10||weight>400){toast('سن، قد و وزن معتبر وارد کن.');return}const level=a==='yes'?(document.querySelector('input[name="level"]:checked')?.value||''):'';if(a==='yes'&&!level){toast('سطح فعالیت ورزشی را انتخاب کن.');return}const p={age,height,weight,athlete:a,level};if(write(STORE.profile,p)){setProfile(p);toast('پروفایل ذخیره شد ✨')}});
+const savedProfile=read(STORE.profile,null);if(savedProfile)setProfile(savedProfile);
+const savedGoal=Number(localStorage.getItem(STORE.goal)||0);if(savedGoal)$('calorieGoal').value=savedGoal;
+$('calorieGoal').addEventListener('change',()=>{const n=Number($('calorieGoal').value);if(n>0)localStorage.setItem(STORE.goal,String(n));else localStorage.removeItem(STORE.goal);renderDiary()});
+$('diaryDate').value=activeDate;$('diaryDate').max=localDate();$('diaryDate').addEventListener('change',()=>{if(!$('diaryDate').value)return;activeDate=$('diaryDate').value;entries=getEntries(activeDate);renderDiary()});entries=getEntries(activeDate);
+function nval(food,id,names){const a=food.foodNutrients||[];const x=a.find(n=>String(n.nutrientId??n.number??'')===String(id))||a.find(n=>(names||[]).some(s=>String(n.nutrientName||n.name||'').toLowerCase().includes(s)));return x&&Number.isFinite(Number(x.value??x.amount))?Number(x.value??x.amount):null}
+function fdcFood(f){const cal=nval(f,1008,['energy']),protein=nval(f,1003,['protein']),carbs=nval(f,1005,['carbohydrate']),fat=nval(f,1004,['total lipid','total fat']),fiber=nval(f,1079,['fiber']);return{name:f.description||'ماده غذایی بدون نام',source:'USDA FoodData Central',cal,protein,carbs,fat,fiber,detail:f.dataType||'USDA',complete:[cal,protein,carbs,fat].every(v=>v!==null)}}
+function offFood(p){const n=p.nutriments||{};let cal=num(n['energy-kcal_100g']);if(cal===null&&Number.isFinite(Number(n['energy-kj_100g'])))cal=Number(n['energy-kj_100g'])/4.184;const protein=num(n.proteins_100g),carbs=num(n.carbohydrates_100g),fat=num(n.fat_100g),fiber=num(n.fiber_100g);return{name:p.product_name_fa||p.product_name||p.product_name_en||'محصول بدون نام',source:'Open Food Facts',cal,protein,carbs,fat,fiber,detail:p.quantity||p.serving_size||'محصول بسته‌بندی‌شده',complete:[cal,protein,carbs,fat].every(v=>v!==null)}}
+function num(v){return v!==undefined&&v!==null&&v!==''&&Number.isFinite(Number(v))?Number(v):null}
+const translations=[[/پروتئین سویا|ایزوله سویا/,'soy protein isolate'],[/سویا خشک|دانه سویا|لوبیا سویا|سویا/,'soybeans mature seeds raw'],[/عدس/,'lentils'],[/نخود/,'chickpeas'],[/لپه/,'split peas'],[/لوبیا چیتی/,'pinto beans'],[/لوبیا قرمز/,'kidney beans'],[/لوبیا سفید/,'white beans'],[/لوبیا سیاه/,'black beans'],[/لوبیا/,'beans'],[/برنج قهوه ای|برنج قهوه‌ای/,'brown rice'],[/برنج پخته/,'rice white cooked'],[/برنج/,'rice white'],[/جو دوسر|جوپرک|جو پرک/,'oats'],[/گندم/,'wheat'],[/نان سنگک/,'sangak bread'],[/نان بربری/,'barbari bread'],[/نان لواش/,'lavash bread'],[/نان/,'bread'],[/سینه مرغ/,'chicken breast'],[/مرغ/,'chicken meat'],[/گوشت گاو/,'beef'],[/گوشت گوسفند/,'lamb'],[/سالمون/,'salmon'],[/تن ماهی|ماهی تن/,'tuna'],[/ماهی/,'fish'],[/تخم مرغ|تخم‌مرغ/,'egg whole'],[/شیر/,'milk'],[/ماست یونانی/,'greek yogurt'],[/ماست/,'yogurt plain'],[/پنیر/,'cheese'],[/سیب زمینی شیرین|سیب‌زمینی شیرین/,'sweet potato'],[/سیب زمینی|سیب‌زمینی/,'potato'],[/گوجه فرنگی|گوجه‌فرنگی|گوجه/,'tomato'],[/خیار/,'cucumber'],[/اسفناج/,'spinach'],[/کاهو/,'lettuce'],[/کلم بروکلی|بروکلی/,'broccoli'],[/کلم/,'cabbage'],[/هویج/,'carrot'],[/پیاز/,'onion'],[/بادمجان/,'eggplant'],[/فلفل دلمه ای|فلفل دلمه‌ای/,'bell pepper'],[/قارچ/,'mushroom'],[/ذرت/,'corn'],[/نخود فرنگی|نخودفرنگی/,'green peas'],[/موز/,'banana'],[/سیب/,'apple'],[/پرتقال/,'orange'],[/خرما/,'dates'],[/کشمش/,'raisins'],[/توت فرنگی|توت‌فرنگی/,'strawberries'],[/انگور/,'grapes'],[/هندوانه/,'watermelon'],[/آووکادو/,'avocado'],[/بادام زمینی|بادام‌زمینی/,'peanuts'],[/بادام/,'almonds'],[/گردو/,'walnuts'],[/پسته/,'pistachios'],[/فندق/,'hazelnuts'],[/تخمه آفتابگردان|تخمه آفتاب‌گردان/,'sunflower seeds'],[/کنجد/,'sesame seeds'],[/کره بادام زمینی|کره بادام‌زمینی/,'peanut butter'],[/روغن زیتون/,'olive oil'],[/روغن/,'vegetable oil']];
+function parseQuery(raw){let q=norm(raw),amount=100;const m=q.match(/(\d+(?:[.,]\d+)?)\s*(گرم|g)(?![A-Za-z])/);if(m){amount=Number(m[1].replace(',','.'));q=q.replace(m[0],' ').trim()}q=q.replace(/عدد|یک|یه|تا|گرم/g,' ').replace(/\bg\b/g,' ').replace(/\s+/g,' ').trim();return{term:q||norm(raw),amount}}
+function englishTerm(q){for(const [re,en] of translations){if(re.test(q))return q.replace(re,en)}return q}
+async function searchUSDA(term){const url='https://api.nal.usda.gov/fdc/v1/foods/search?api_key=DEMO_KEY&query='+encodeURIComponent(term)+'&pageSize=8';const r=await fetch(url,{headers:{Accept:'application/json'}});if(!r.ok)throw Error('USDA '+r.status);const d=await r.json();return(d.foods||[]).map(fdcFood)}
+async function searchOFF(term){const p=new URLSearchParams({search_terms:term,search_simple:'1',action:'process',json:'1',page_size:'8',fields:'product_name,product_name_fa,product_name_en,nutriments,quantity,serving_size'});const r=await fetch('https://world.openfoodfacts.org/cgi/search.pl?'+p,{headers:{Accept:'application/json'}});if(!r.ok)throw Error('OFF '+r.status);const d=await r.json();return(d.products||[]).map(offFood)}
+$('searchButton').addEventListener('click',doSearch);$('foodQuery').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
+async function doSearch(){const raw=$('foodQuery').value.trim();if(!raw){toast('نام غذا را وارد کن.');return}const p=parseQuery(raw);$('foodAmount').value=p.amount;$('searchButton').disabled=true;$('searchButton').innerHTML='<span class="loading"></span> در حال جست‌وجو';$('searchStatus').textContent='در حال بررسی پایگاه‌های اطلاعات غذایی…';$('searchResults').innerHTML='';$('selectedFood').classList.remove('show');selectedItem=null;searchItems=[];const results=await Promise.allSettled([searchUSDA(englishTerm(p.term)),searchOFF(p.term)]);const a=results[0].status==='fulfilled'?results[0].value:[],b=results[1].status==='fulfilled'?results[1].value:[],seen=new Set();searchItems=a.concat(b).filter(x=>{const k=norm(x.name)+'|'+x.source;if(seen.has(k))return false;seen.add(k);return true}).slice(0,14);$('searchButton').disabled=false;$('searchButton').textContent='🔎 جست‌وجوی غذا';if(!searchItems.length){$('searchStatus').textContent=results.every(x=>x.status==='rejected')?'اتصال به منابع غذایی برقرار نشد. اینترنت را بررسی کن و دوباره امتحان کن.':'نتیجه‌ای پیدا نشد. نام انگلیسی غذا یا شکل دیگری از نام آن را امتحان کن.';return}$('searchStatus').textContent=searchItems.length+' نتیجه پیدا شد. نوع خام/پخته و توضیحات را بررسی کن و مورد درست را انتخاب کن.';renderResults()}
+function fmt(v){return v===null||v===undefined?'—':Number(v).toFixed(1)}
+function renderResults(){$('searchResults').innerHTML=searchItems.map((f,i)=>'<article class="food-result"><h3>'+esc(f.name)+'</h3><div class="source">'+esc(f.source)+(f.detail?' · '+esc(f.detail):'')+'</div><div class="nutrient-mini"><span>'+fmt(f.cal)+' kcal</span><span>P '+fmt(f.protein)+'g</span><span>C '+fmt(f.carbs)+'g</span><span>F '+fmt(f.fat)+'g</span></div><div class="result-actions"><span class="muted" style="font-size:10px">'+(f.complete?'اطلاعات اصلی کامل':'اطلاعات ناقص')+'</span><button class="button ghost" data-pick="'+i+'" type="button" '+(f.complete?'':'disabled')+'>'+(f.complete?'انتخاب غذا':'داده ناکامل')+'</button></div></article>').join('');$('searchResults').querySelectorAll('[data-pick]').forEach(btn=>btn.addEventListener('click',()=>selectFood(Number(btn.dataset.pick))))}
+function selectFood(i){const f=searchItems[i];if(!f||!f.complete)return;selectedItem=f;$('selectedName').innerHTML='<b>'+esc(f.name)+'</b><div class="source">'+esc(f.source)+' · مقادیر برای هر ۱۰۰ گرم</div>';$('selectedMacros').innerHTML=['کالری '+fmt(f.cal),'پروتئین '+fmt(f.protein)+'g','کربوهیدرات '+fmt(f.carbs)+'g','چربی '+fmt(f.fat)+'g','فیبر '+fmt(f.fiber)+'g'].map(x=>'<span>'+esc(x)+'</span>').join('');$('selectedFood').classList.add('show');$('selectedFood').scrollIntoView({behavior:'smooth',block:'nearest'})}
+$('addSelected').addEventListener('click',()=>{if(!selectedItem)return;const amount=Number($('foodAmount').value);if(!Number.isFinite(amount)||amount<=0||amount>10000){toast('مقدار گرم معتبر وارد کن.');return}const f=selectedItem,k=amount/100;entries.push({name:f.name,amount,source:f.source,cal:round(f.cal*k),protein:round(f.protein*k),carbs:round(f.carbs*k),fat:round(f.fat*k),fiber:f.fiber===null?null:round(f.fiber*k)});saveEntries();renderDiary();$('selectedFood').classList.remove('show');$('searchStatus').textContent='غذا با موفقیت به دفتر غذایی اضافه شد.';toast('غذا ثبت شد 🌿')});
+function round(n){return Math.round(n*10)/10}function total(key){const v=entries.map(e=>e[key]).filter(x=>x!==null&&x!==undefined&&Number.isFinite(Number(x)));return v.length?v.reduce((s,x)=>s+Number(x),0):null}
+function renderDiary(){const cal=total('cal'),pro=total('protein'),carb=total('carbs'),fat=total('fat'),fiber=total('fiber');$('totalCalories').textContent=fmt(cal??0);$('totalProtein').textContent=fmt(pro??0);$('totalCarbs').textContent=fmt(carb??0);$('totalFat').textContent=fmt(fat??0);$('totalFiber').textContent=fmt(fiber);$('summaryDate').textContent=activeDate===localDate()?'امروز':activeDate;const goal=Number(localStorage.getItem(STORE.goal)||0),progress=goal>0&&cal!==null?Math.min(100,cal/goal*100):0;$('goalText').textContent=goal>0?fmt(cal??0)+' / '+goal+' kcal':'هدف تعیین نشده';$('goalProgress').style.width=progress+'%';const box=$('foodEntries');if(!entries.length){box.innerHTML='<div class="empty">هنوز غذایی برای این روز ثبت نشده است 🌿</div>';return}box.innerHTML=entries.map((e,i)=>'<article class="entry"><div><strong>'+esc(e.name)+'</strong><small>'+(e.amount?esc(e.amount+' گرم'):'مقدار نامشخص')+' · '+esc(e.source||'ثبت‌شده')+'</small><div class="macros">'+['کالری '+fmt(e.cal)+' kcal','پروتئین '+fmt(e.protein)+' g','کربوهیدرات '+fmt(e.carbs)+' g','چربی '+fmt(e.fat)+' g','فیبر '+fmt(e.fiber)+' g'].map(x=>'<span>'+esc(x)+'</span>').join('')+'</div></div><button class="button danger" data-remove="'+i+'" type="button">حذف</button></article>').join('');box.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{entries.splice(Number(b.dataset.remove),1);saveEntries();renderDiary();toast('ثبت غذا حذف شد.')}))}
+$('clearDay').addEventListener('click',()=>{if(!entries.length){toast('این روز موردی برای پاک‌کردن ندارد.');return}if(!confirm('همه غذاهای ثبت‌شده در این روز پاک شوند؟'))return;entries=[];saveEntries();renderDiary();toast('دفتر این روز پاک شد.')});renderDiary();
 </script>
 </body>
 </html>
