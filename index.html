@@ -114,4 +114,373 @@ function suggestMeals(){let raw=normalize($('ingredients').value);if(!raw){toast
 function addWeight(){let w=Number($('weightLog').value);if(w<10||w>400){toast('وزن معتبر وارد کن');return}data.weights=data.weights||[];data.weights.push({date:todayISO(),weight:w});data.profile.weight=w;save();$('weightLog').value='';fillProfile();renderHome();renderProgress();toast('وزن ثبت شد')}
 function renderProgress(){let ws=data.weights||[];$('weightHistory').innerHTML=ws.length?ws.slice(-8).reverse().map(x=>`<div class="item"><b>${faNum(x.weight)} کیلوگرم</b><small>${jalali(x.date)}</small></div>`).join(''):'<div class="empty">هنوز وزنی ثبت نشده است.</div>';let days=Array.from({length:7},(_,i)=>{let d=new Date();d.setDate(d.getDate()-6+i);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`});let vals=days.map(d=>diaryFor(d).reduce((a,x)=>a+x.cal,0)),max=Math.max(1,...vals);$('calorieChart').innerHTML=vals.map((v,i)=>`<div class="chart-col"><i style="height:${Math.max(3,v/max*85)}%"></i><small>${jalali(days[i]).split(' ')[0]}</small></div>`).join('')}
 function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='nutrix-backup.json';a.click();URL.revokeObjectURL(url)}
+
+/* NUTRIX AI enhancement patch — paste immediately before </script> */
+(function(){
+  // Preserve existing data and localStorage.
+  const oldRenderWizard = window.renderWizard;
+  const oldNextWizard = window.nextWizard;
+  const oldCollectWizard = window.collectWizard;
+  const oldRenderHome = window.renderHome;
+  const oldFillProfile = window.fillProfile;
+  const oldSaveProfile = window.saveProfile;
+  const oldMakePlan = window.makePlan;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const profile = () => data.profile || (data.profile = {});
+
+  // Nickname during onboarding.
+  if (Array.isArray(wizardSteps) && wizardSteps[0]) {
+    wizardSteps[0][1] = 'اول یک اسم مستعار انتخاب کن؛ بعد چند سؤال کوتاه و اختیاری درباره تغذیه و فعالیت می‌پرسیم.';
+  }
+
+  const baseRenderWizard = window.renderWizard;
+  window.renderWizard = function(){
+    baseRenderWizard();
+
+    if (wizardStep === 0 && $('stepContent') && !$('w-nickname')) {
+      const box = document.createElement('div');
+      box.className = 'field';
+      box.innerHTML = `
+        <label for="w-nickname">دوست داری با چه اسم مستعاری صدات کنیم؟</label>
+        <input id="w-nickname" maxlength="24"
+          placeholder="مثلاً آرش" autocomplete="nickname">
+      `;
+      $('stepContent').prepend(box);
+      $('w-nickname').value = profile().nickname || '';
+    }
+
+    if (wizardStep === 1) {
+      const athlete = $('w-athlete');
+      const levelWrap = $('w-level')?.closest('.field');
+
+      if (athlete && levelWrap) {
+        const sync = () => {
+          levelWrap.style.display = athlete.value === 'yes' ? '' : 'none';
+        };
+        athlete.addEventListener('change', sync);
+        sync();
+      }
+    }
+  };
+
+  window.collectWizard = function(){
+    oldCollectWizard();
+    if (wizardStep === 0 && $('w-nickname')) {
+      wizard.nickname = $('w-nickname').value.trim();
+    }
+  };
+
+  window.nextWizard = function(){
+    if (wizardStep === 0 && $('w-nickname') && !$('w-nickname').value.trim()) {
+      toast('لطفاً یک اسم مستعار انتخاب کن.');
+      return;
+    }
+
+    if (wizardStep === 1 && $('w-athlete')?.value === 'no') {
+      wizard.level = '';
+    }
+
+    oldNextWizard();
+
+    if (data.profile?.complete) {
+      data.profile.nickname =
+        wizard.nickname || data.profile.nickname || '';
+      save();
+      renderHome();
+    }
+  };
+
+  // Nickname greeting.
+  window.renderHome = function(){
+    oldRenderHome();
+
+    const nick = profile().nickname;
+    const h = document.querySelector('.welcome h1');
+
+    if (h) {
+      h.textContent = nick
+        ? `سلام ${nick}، خوش اومدی ✨`
+        : 'سلام، به NUTRIX خوش اومدی ✨';
+    }
+
+    const avatar = document.querySelector('header .avatar');
+    if (avatar) avatar.textContent = nick ? [...nick][0] : 'ن';
+  };
+
+  // Edit nickname in profile.
+  window.fillProfile = function(){
+    oldFillProfile();
+
+    const card = document.querySelector('#page-profile .profile-grid');
+
+    if (card && !$('pNickname')) {
+      const field = document.createElement('div');
+      field.className = 'field';
+      field.innerHTML = `
+        <label for="pNickname">اسم مستعار</label>
+        <input id="pNickname" maxlength="24"
+          placeholder="نامی که برنامه با آن صدایت کند">
+      `;
+      card.prepend(field);
+    }
+
+    if ($('pNickname')) {
+      $('pNickname').value = profile().nickname || '';
+    }
+  };
+
+  window.saveProfile = function(){
+    oldSaveProfile();
+
+    if ($('pNickname')) {
+      profile().nickname = $('pNickname').value.trim();
+      save();
+      renderHome();
+    }
+  };
+
+  // Explicit "I have none" choices for health questions.
+  function addNoChoice(textareaId, labelText){
+    const area = $(textareaId);
+    if (!area || area.dataset.noChoiceReady) return;
+
+    area.dataset.noChoiceReady = '1';
+
+    const wrap = document.createElement('label');
+    wrap.className = 'check';
+    wrap.style.margin = '6px 0 10px';
+    wrap.innerHTML = `
+      <input type="checkbox" id="${textareaId}No">
+      ${labelText}
+    `;
+
+    area.parentElement.insertBefore(wrap, area);
+
+    const cb = $(textareaId + 'No');
+
+    cb.addEventListener('change',()=>{
+      if (cb.checked) {
+        area.value = '';
+        area.disabled = true;
+        area.placeholder = 'گزینه «ندارم» انتخاب شده است';
+      } else {
+        area.disabled = false;
+        area.placeholder = 'در صورت تمایل توضیح بده';
+      }
+    });
+  }
+
+  const oldFillHealth = window.fillHealth;
+
+  window.fillHealth = function(){
+    oldFillHealth();
+    addNoChoice(
+      'healthConditions',
+      'بیماری یا شرایطی برای ثبت ندارم'
+    );
+    addNoChoice(
+      'healthMeds',
+      'دارو یا مکملی برای ثبت ندارم'
+    );
+  };
+
+  const oldSaveHealth = window.saveHealth;
+
+  window.saveHealth = function(){
+    if ($('healthConditionsNo')?.checked) {
+      $('healthConditions').value = '';
+    }
+
+    if ($('healthMedsNo')?.checked) {
+      $('healthMeds').value = '';
+    }
+
+    oldSaveHealth();
+  };
+
+  // Hide activity level if the user is not an athlete.
+  function bindProfileActivity(){
+    const athlete = $('pAthlete');
+    const level = $('pLevel')?.closest('.field');
+
+    if (!athlete || !level || athlete.dataset.conditionalBound) return;
+
+    athlete.dataset.conditionalBound = '1';
+
+    const sync = () => {
+      level.style.display = athlete.value === 'yes' ? '' : 'none';
+    };
+
+    athlete.addEventListener('change', sync);
+    sync();
+  }
+
+  const profileObserver = new MutationObserver(bindProfileActivity);
+
+  if ($('page-profile')) {
+    profileObserver.observe($('page-profile'), {
+      childList: true,
+      subtree: true
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', bindProfileActivity);
+  setTimeout(bindProfileActivity, 0);
+
+  // General meal planner.
+  // For under-18 users this is only a non-restrictive general pattern.
+  window.makePlan = function(){
+    const p = profile();
+    const h = data.health || {};
+
+    const budget = $('planBudget')?.value || p.budget || 'اقتصادی';
+    const goal = $('planGoal')?.value || 'تغذیه متعادل و منظم';
+    const athletic = p.athlete === 'yes';
+    const cheap = budget === 'اقتصادی';
+
+    const meals = [
+      [
+        'صبحانه',
+        cheap
+          ? 'نان، تخم‌مرغ یا پنیر، خیار و یک میوه'
+          : 'نان یا جو دوسر، تخم‌مرغ یا ماست و میوه'
+      ],
+      [
+        'میان‌وعده',
+        'میوه، ماست یا لقمه کوچک؛ بر اساس گرسنگی و برنامه روز'
+      ],
+      [
+        'ناهار',
+        cheap
+          ? 'عدس‌پلو یا خوراک لوبیا همراه سبزیجات'
+          : 'مرغ، ماهی یا حبوبات همراه برنج یا نان و سبزیجات'
+      ],
+      ...(athletic ? [[
+        'پیش یا پس از فعالیت',
+        'یک وعده یا میان‌وعده معمولی مثل شیر و موز، ماست و نان یا ساندویچ ساده'
+      ]] : []),
+      [
+        'عصرانه',
+        'میوه، نان و پنیر، ماست یا مغزها در صورت دسترسی'
+      ],
+      [
+        'شام',
+        cheap
+          ? 'املت، عدسی یا سیب‌زمینی و ماست'
+          : 'خوراک حبوبات، املت سبزیجات یا غذای خانگی متنوع'
+      ]
+    ];
+
+    const under18 = Number(p.age) > 0 && Number(p.age) < 18;
+
+    const caution = under18
+      ? 'این فقط نمونه‌ای عمومی و غیرمحدودکننده است؛ برای نوجوانان نباید از آن برای کاهش وزن، محدودکردن غذا یا تعیین کالری استفاده کرد. نیازهای رشد و ورزش را با والد یا سرپرست و متخصص تغذیه بررسی کن.'
+      : 'این الگو عمومی است، مقدار اجباری یا هدف کالری تعیین نمی‌کند و جایگزین برنامه متخصص تغذیه نیست.';
+
+    const medical = (h.conditions || h.meds || h.avoid)
+      ? '<div class="notice red">اطلاعات سلامت ثبت شده است؛ این پیشنهادها از نظر بیماری، دارو، حساسیت یا تداخل پزشکی بررسی نشده‌اند. محدودیت تجویزشده را رعایت و در صورت تردید با پزشک یا داروساز مشورت کن.</div>'
+      : '';
+
+    $('planOutput').innerHTML = `
+      <div class="notice green">
+        الگوی پیشنهادی عمومی برای «${esc(goal)}» و بودجه «${esc(budget)}».
+        وعده‌ها را با گرسنگی، دسترسی و برنامه روز هماهنگ کن.
+        ${caution}
+      </div>
+
+      <div class="list" style="margin-top:10px">
+        ${meals.map(m => `
+          <div class="item">
+            <div>
+              <b>${m[0]}</b>
+              <small>${m[1]}</small>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      ${medical}
+    `;
+  };
+
+  // Kitchen helper: more suggestions and a friendly fallback.
+  window.suggestMeals = function(){
+    const raw = ($('ingredients').value || '')
+      .toLowerCase()
+      .replace(/ي/g,'ی')
+      .replace(/ك/g,'ک');
+
+    if (!raw.trim()) {
+      toast('مواد موجود را وارد کن');
+      return;
+    }
+
+    const recipes = [
+      ['املت گوجه','تخم‌مرغ، گوجه و در صورت تمایل پیاز را بپز.',['تخم','گوجه']],
+      ['عدسی','عدس را با پیاز و ادویه دلخواه کاملاً بپز.',['عدس']],
+      ['سالاد نخود','نخود پخته را با خیار، گوجه و آب‌لیمو ترکیب کن.',['نخود']],
+      ['سیب‌زمینی و ماست','سیب‌زمینی پخته را با ماست و سبزی خشک سرو کن.',['سیب زمینی','سیب‌زمینی','ماست']],
+      ['مرغ و سبزیجات','مرغ را کاملاً بپز و با سبزیجات موجود همراه کن.',['مرغ']],
+      ['برنج و حبوبات','برنج پخته را با عدس یا لوبیا و سبزیجات ترکیب کن.',['برنج','عدس','لوبیا']],
+      ['ساندویچ پنیر و سبزی','پنیر را با سبزی، خیار و نان ترکیب کن.',['پنیر','نان']],
+      ['ماست و خیار','ماست و خیار را با نعناع خشک همراه نان سرو کن.',['ماست','خیار']],
+      ['خوراک سبزیجات','سبزیجات موجود را خرد کن و تا پخت کامل بپز.',['هویج','کدو','بادمجان','فلفل']],
+      ['تخم‌مرغ آب‌پز و نان','تخم‌مرغ را کاملاً بپز و با نان و سبزیجات بخور.',['تخم']]
+    ];
+
+    const avoid = (data.health?.avoid || '').toLowerCase();
+
+    const matches = recipes.filter(r =>
+      r[2].some(k => raw.includes(k)) &&
+      !r[2].some(k => avoid.includes(k))
+    );
+
+    const chosen = matches.length
+      ? matches.slice(0,6)
+      : recipes.slice(0,4);
+
+    const fallback = !matches.length;
+
+    $('mealOutput').innerHTML =
+      (fallback
+        ? '<div class="notice">ترکیب دقیقی از مواد واردشده پیدا نشد؛ این‌ها ایده‌های ساده و عمومی‌اند. قبل از انتخاب، مطمئن شو همه مواد را داری و با محدودیت غذایی‌ات سازگارند.</div>'
+        : ''
+      ) +
+      chosen.map(r => `
+        <div class="item" style="margin-top:8px">
+          <div>
+            <b>🍽 ${r[0]}</b>
+            <small>${r[1]}</small>
+          </div>
+          <span class="tag">ایده غذا</span>
+        </div>
+      `).join('') +
+      ((data.health?.conditions || data.health?.meds)
+        ? '<div class="notice red">این ایده‌ها از نظر پزشکی یا تداخل دارویی ارزیابی نشده‌اند.</div>'
+        : '');
+  };
+
+  // Clear stale search errors when the user edits input.
+  ['foodSearch','ingredients'].forEach(id => {
+    $(id)?.addEventListener('input',()=>{
+      const status = id === 'foodSearch'
+        ? 'foodSearchStatus'
+        : 'mealOutput';
+
+      if ($(status)) {
+        $(status).textContent = '';
+      }
+    });
+  });
+
+  // Refresh nickname greeting after app boot.
+  setTimeout(()=>{
+    if (data.profile?.complete) {
+      renderHome();
+      bindProfileActivity();
+    }
+  },50);
+
+})();
 </script></body></html>
