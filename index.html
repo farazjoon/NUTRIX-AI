@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUTRIX AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#f1f5ff;font-family:Tahoma,Arial,sans-serif}
+header{padding:25px 18px;background:linear-gradient(130deg,#102b55,#07101f);text-align:center;border-bottom:1px solid #20385d}
+header h1{margin:0;color:#43a5ff;font-size:30px;letter-spacing:2px}
+header p{color:#b4c8e8;font-size:13px}
+main{max-width:760px;margin:22px auto;padding:0 14px}
+.card{background:#111c2e;border:1px solid #243955;border-radius:17px;padding:18px;margin-bottom:16px}
+h2{font-size:17px;margin:0 0 15px;color:#75baff}
+input,button{font-family:inherit}
+input{width:100%;padding:14px;background:#081323;border:1px solid #2b4568;border-radius:10px;color:white;font-size:15px;margin:6px 0 12px}
+button{border:0;border-radius:10px;padding:13px 18px;background:#1686ed;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+button:hover{background:#0871d2}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#0b1729;border-radius:12px;padding:14px 7px;text-align:center}
+.stat strong{display:block;font-size:22px;color:#55adff;margin-bottom:7px}
+.stat span{font-size:12px;color:#b6c8df}
+.food{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #263850}
+.food:last-child{border:0}
+.food small{display:block;color:#9eb3ce;margin-top:5px}
+.delete{background:#8c3040;padding:8px 11px;font-size:12px}
+.hint{font-size:12px;color:#a8bad2;line-height:1.9}
+#message{color:#ffcf70;font-size:13px;margin-top:10px}
+footer{text-align:center;color:#7187a6;padding:20px;font-size:12px}
+@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}}
+</style>
+</head>
+<body>
+<header>
+<h1>NUTRIX AI</h1>
+<p>دستیار هوشمند تغذیه و تناسب اندام</p>
+</header>
+<main>
+<section class="card">
+<h2>👤 اطلاعات و هدف روزانه</h2>
+<label>هدف کالری روزانه</label>
+<input id="target" type="number" placeholder="مثلاً 3000">
+<button onclick="saveTarget()">ذخیره هدف</button>
+<p class="hint">هدف کالری را می‌توانی متناسب با برنامه غذایی خودت وارد کنی.</p>
+</section>
+
+<section class="card">
+<h2>📊 آمار امروز</h2>
+<div class="stats">
+<div class="stat"><strong id="calories">0</strong><span>کالری</span></div>
+<div class="stat"><strong id="protein">0</strong><span>پروتئین (گرم)</span></div>
+<div class="stat"><strong id="remaining">—</strong><span>کالری باقی‌مانده</span></div>
+</div>
+<p id="message"></p>
+</section>
+
+<section class="card">
+<h2>🍽️ ثبت غذای جدید</h2>
+<input id="foodInput" placeholder="مثلاً: 2 عدد تخم مرغ یا 150 گرم مرغ">
+<button onclick="addFood()">محاسبه و ثبت غذا</button>
+<p class="hint">نمونه‌ها: ۲ عدد تخم مرغ، ۱۵۰ گرم سینه مرغ، ۱۰۰ گرم برنج پخته، ۱ لیوان شیر، ۱ عدد موز</p>
+</section>
+
+<section class="card">
+<h2>🧾 غذاهای ثبت‌شده امروز</h2>
+<div id="foodList"><p class="hint">هنوز غذایی ثبت نشده است.</p></div>
+<button onclick="clearFoods()" style="background:#8c3040;margin-top:12px">پاک کردن اطلاعات امروز</button>
+</section>
+</main>
+<footer>NUTRIX AI · تغذیه آگاهانه، عملکرد بهتر</footer>
+
+<script>
+const foods = [
+ {names:["تخم مرغ","تخم‌مرغ","تخممرغ","egg","eggs"],cal:72,pro:6.3,unit:"عدد"},
+ {names:["سینه مرغ","مرغ","chicken"],cal:165,pro:31,unit:"گرم",base:100},
+ {names:["برنج پخته","برنج","rice"],cal:130,pro:2.7,unit:"گرم",base:100},
+ {names:["سیب زمینی","سیب‌زمینی","سیبزمینی","potato"],cal:130,pro:3,unit:"عدد"},
+ {names:["شیر","milk"],cal:61,pro:3.2,unit:"میلی‌لیتر",base:100},
+ {names:["موز","banana"],cal:105,pro:1.3,unit:"عدد"},
+ {names:["نان لواش","لواش"],cal:75,pro:2.5,unit:"ورق"},
+ {names:["ماست یونانی","ماست یونانی پرپروتئین"],cal:59,pro:10,unit:"گرم",base:100},
+ {names:["تن ماهی","تن"],cal:190,pro:42,unit:"قوطی"},
+ {names:["سیب"],cal:95,pro:0.5,unit:"عدد"},
+ {names:["بادام زمینی","بادام‌زمینی"],cal:567,pro:25.8,unit:"گرم",base:100},
+ {names:["جو دوسر","جوپرک","جو پرک"],cal:389,pro:16.9,unit:"گرم",base:100}
+];
+
+let entries = JSON.parse(localStorage.getItem("nutrix_entries") || "[]");
+let target = Number(localStorage.getItem("nutrix_target") || 0);
+document.getElementById("target").value = target || "";
+
+function normalize(s){
+ return s.toLowerCase().replace(/[ي]/g,"ی").replace(/[ك]/g,"ک")
+ .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+ .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
+ .replace(/‌/g," ").trim();
+}
+
+function saveTarget(){
+ target = Number(document.getElementById("target").value);
+ if(target<=0){alert("یک هدف کالری معتبر وارد کن.");return;}
+ localStorage.setItem("nutrix_target",target);
+ render();
+ alert("هدف روزانه ذخیره شد.");
+}
+
+function addFood(){
+ const raw = document.getElementById("foodInput").value.trim();
+ if(!raw){alert("نام غذا را وارد کن.");return;}
+ const text = normalize(raw);
+ const found = foods
+  .map(f=>({f,match:f.names.map(normalize).sort((a,b)=>b.length-a.length).find(n=>text.includes(n))}))
+  .filter(x=>x.match)
+  .sort((a,b)=>b.match.length-a.match.length)[0];
+
+ if(!found){
+  alert("این غذا در بانک اطلاعاتی فعلی نیست. لطفاً نام غذا را دقیق‌تر وارد کن.");
+  return;
+ }
+
+ const f=found.f;
+ const numberMatch=text.match(/\d+(?:\.\d+)?/);
+ let amount=numberMatch?Number(numberMatch[0]):1;
+ const hasGram=/گرم|g\b/.test(text);
+ const hasMl=/میلی لیتر|میلیلیتر|ml\b/.test(text);
+
+ let multiplier=amount;
+ if(f.base){
+  multiplier=hasGram||hasMl ? amount/f.base : amount;
+ }else if(hasGram||hasMl){
+  alert("برای این غذا مقدار را به صورت تعداد یا واحد معمول وارد کن.");
+  return;
+ }
+
+ const cal=Math.round(f.cal*multiplier);
+ const pro=Number((f.pro*multiplier).toFixed(1));
+ entries.push({name:raw,cal,pro});
+ localStorage.setItem("nutrix_entries",JSON.stringify(entries));
+ document.getElementById("foodInput").value="";
+ render();
+}
+
+function removeFood(i){
+ entries.splice(i,1);
+ localStorage.setItem("nutrix_entries",JSON.stringify(entries));
+ render();
+}
+
+function clearFoods(){
+ if(!confirm("تمام غذاهای ثبت‌شده امروز پاک شوند؟"))return;
+ entries=[];
+ localStorage.setItem("nutrix_entries",JSON.stringify(entries));
+ render();
+}
+
+function render(){
+ const totalCal=entries.reduce((s,x)=>s+x.cal,0);
+ const totalPro=entries.reduce((s,x)=>s+x.pro,0);
+ document.getElementById("calories").textContent=totalCal;
+ document.getElementById("protein").textContent=totalPro.toFixed(1);
+ document.getElementById("remaining").textContent=target?Math.max(0,target-totalCal):"—";
+ document.getElementById("message").textContent=target&&totalCal>target?
+ "⚠️ کالری ثبت‌شده از هدف روزانه بیشتر شده است.": "";
+
+ const list=document.getElementById("foodList");
+ if(!entries.length){
+  list.innerHTML='<p class="hint">هنوز غذایی ثبت نشده است.</p>';
+  return;
+ }
+ list.innerHTML=entries.map((x,i)=>`
+ <div class="food">
+  <div><b>${escapeHTML(x.name)}</b>
+  <small>${x.cal} کالری · ${x.pro} گرم پروتئین</small></div>
+  <button class="delete" onclick="removeFood(${i})">حذف</button>
+ </div>`).join("");
+}
+
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+render();
+</script>
+</body>
+</html>
