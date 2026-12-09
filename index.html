@@ -1,106 +1,452 @@
 <!doctype html>
-
 <html lang="fa" dir="rtl">  
 <head>  
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">  
 <meta name="theme-color" content="#17251f">  
 <title>NUTRIX AI | دستیار تغذیه و سلامت</title>  
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">  
 <style>  
 :root{--bg:#f6f5ef;--paper:#fffefa;--ink:#202a25;--muted:#758078;--line:#e6e8df;--green:#287b5b;--green2:#b8dfc7;--lime:#e4ef9c;--orange:#f2a66f;--purple:#8e7ac5;--pink:#e6a3a8;--shadow:0 16px 45px #263b2b12}  
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}header{padding:18px max(18px,calc((100% - 1180px)/2));background:#182b23;color:white;display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:5;box-shadow:0 5px 25px #14271e22}.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#b8dfc7,#e4ef9c);display:grid;place-items:center;color:#173b2a;font-size:23px;font-weight:900}.brand b{font-size:20px;letter-spacing:.5px}.brand b span{color:#c8e6a8}.brand small{display:block;color:#b9c9bd;font-size:10px}.top-right{display:flex;align-items:center;gap:9px}.date-chip{font-size:11px;color:#d9e8dd;border:1px solid #ffffff2a;border-radius:30px;padding:8px 12px}.avatar{border:0;border-radius:50%;width:39px;height:39px;background:#d8e9c2;color:#23412e;font-weight:900}  
 .shell{max-width:1180px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:20px}.sidebar{background:var(--paper);border:1px solid var(--line);border-radius:23px;padding:13px;height:max-content;position:sticky;top:92px;box-shadow:var(--shadow)}.nav-label{font-size:10px;color:#9aa39b;padding:12px 12px 6px}.nav-btn{width:100%;border:0;background:transparent;color:#5d6b61;text-align:right;padding:12px;border-radius:13px;display:flex;align-items:center;gap:11px;font-size:12px;margin:3px 0}.nav-btn .ico{width:29px;height:29px;border-radius:10px;display:grid;place-items:center;background:#f1f3eb;font-size:15px}.nav-btn.active{background:#eaf3e9;color:#1c6245;font-weight:800}.nav-btn.active .ico{background:#d4e9d4}.side-note{margin:14px 5px 4px;padding:13px;background:#f7f5e9;border-radius:15px;font-size:10px;color:#72765e;line-height:1.9}  
-main{min-width:0}.page{display:none;animation:fade .25s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}.welcome{padding:27px;border-radius:25px;background:linear-gradient(115deg,#244c39,#3e7957 60%,#91ad68);color:white;position:relative;overflow:hidden;box-shadow:var(--shadow)}.welcome:after{content:"✳";position:absolute;left:25px;top:-35px;font-size:180px;color:#ffffff12}.welcome h1{font-size:25px;margin:0 0 7px}.welcome p{font-size:12px;color:#e1eee1;margin:0;line-height:1.9}.welcome-row{display:flex;align-items:center;justify-content:space-between;gap:15px;position:relative;z-index:1}.welcome-mark{font-size:52px;opacity:.9}.btn{border:0;border-radius:12px;padding:10px 15px;background:var(--green);color:white;font-weight:700;font-size:12px}.btn.light{background:#fff;color:#24563c}.btn.soft{background:#edf4e9;color:#285d42}.btn.warn{background:#fff0e6;color:#98542d}.btn.danger{background:#fbe9e9;color:#a33f48}.btn.line{background:white;border:1px solid var(--line);color:#44554a}.btn:disabled{opacity:.5;cursor:not-allowed}  
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:16px}.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);min-width:0}.span-8{grid-column:span 8}.span-4{grid-column:span 4}.span-6{grid-column:span 6}.span-12{grid-column:span 12}.heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.heading h2{font-size:15px;margin:0}.hint{font-size:11px;color:var(--muted);line-height:1.9;margin:5px 0 12px}.tag{border-radius:30px;background:#eef4e8;color:#43714e;padding:6px 10px;font-size:10px;white-space:nowrap}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.metric{border-radius:15px;padding:13px;background:#f4f6ee}.metric:nth-child(2){background:#fdf1e6}.metric:nth-child(3){background:#f0edf8}.metric:nth-child(4){background:#eaf4f1}.metric strong{display:block;font-size:23px;direction:ltr;text-align:right}.metric span{font-size:10px;color:#6d786e}.bar{height:8px;background:#e8ece4;border-radius:20px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4c9a6b,#c3d985);border-radius:20px;transition:width .5s}.field{display:flex;flex-direction:column;gap:6px;min-width:0;margin:9px 0}.field label{font-size:11px;color:#657168}input,select,textarea{width:100%;border:1px solid #dfe5dc;border-radius:11px;padding:10px 12px;background:white;color:#24342a;outline:none;font-size:12px}input:focus,select:focus,textarea:focus{border-color:#6fa781;box-shadow:0 0 0 3px #8fbe941c}textarea{min-height:80px;resize:vertical}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.row>*{flex:1}.list{display:grid;gap:9px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fff}.item b{font-size:12px}.item small{display:block;font-size:10px;color:var(--muted);margin-top:4px;line-height:1.7}.empty{padding:23px;border:1px dashed #d9e1d7;border-radius:14px;text-align:center;color:#8a958c;font-size:11px;line-height:2}.notice{padding:12px 14px;border-radius:13px;background:#fff5e9;color:#885a33;font-size:10px;line-height:1.9;border:1px solid #f4e3cf;margin-top:12px}.notice.green{background:#eef6eb;color:#476b4b;border-color:#e0ebdc}.notice.red{background:#fff0ef;color:#914a4b;border-color:#f1d8d6}.food-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.food{border:1px solid var(--line);border-radius:14px;padding:12px}.food b{font-size:12px}.food small{display:block;color:var(--muted);font-size:10px;margin:5px 0}.food .macro{font-size:10px;color:#526357;line-height:1.9}.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pill{display:inline-block;background:#f1f3eb;padding:6px 9px;border-radius:9px;font-size:10px;color:#526357;margin:3px}.chart{display:flex;align-items:end;gap:8px;height:130px;padding:10px 5px 0;border-bottom:1px solid var(--line)}.chart-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:5px}.chart-col i{display:block;width:70%;max-width:32px;background:linear-gradient(#9fc78b,#397b5a);border-radius:8px 8px 2px 2px;min-height:3px}.chart-col small{font-size:9px;color:#78837a}.mobile-nav{display:none}  
+main{min-width:0}.page{display:none;animation:fade .25s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}.welcome{padding:27px;border-radius:25px;background:linear-gradient(115deg,#244c39,#3e7957 60%,#91ad68);color:white;position:relative;overflow:hidden;box-shadow:var(--shadow)}.welcome:after{content:"✳";position:absolute;left:25px;top:-35px;font-size:180px;color:#ffffff12}.welcome h1{font-size:25px;margin:0 0 7px}.welcome p{font-size:12px;color:#e1eee1;margin:0;line-height:1.9}.welcome-row{display:flex;align-items:center;justify-content:space-between;gap:15px;position:relative;z-index:1}.welcome-mark{font-size:52px;opacity:.9}.btn{border:0;border-radius:12px;padding:10px 15px;background:var(--green);color:white;font-weight:700;font-size:12px;transition:0.2s}.btn:hover{filter:brightness(1.05)}.btn.light{background:#fff;color:#24563c}.btn.soft{background:#edf4e9;color:#285d42}.btn.warn{background:#fff0e6;color:#98542d}.btn.danger{background:#fbe9e9;color:#a33f48}.btn.line{background:white;border:1px solid var(--line);color:#44554a}.btn:disabled{opacity:.5;cursor:not-allowed}  
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:16px}.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);min-width:0}.span-8{grid-column:span 8}.span-4{grid-column:span 4}.span-6{grid-column:span 6}.span-12{grid-column:span 12}.heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.heading h2{font-size:15px;margin:0}.hint{font-size:11px;color:var(--muted);line-height:1.9;margin:5px 0 12px}.tag{border-radius:30px;background:#eef4e8;color:#43714e;padding:6px 10px;font-size:10px;white-space:nowrap}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.metric{border-radius:15px;padding:13px;background:#f4f6ee}.metric:nth-child(2){background:#fdf1e6}.metric:nth-child(3){background:#f0edf8}.metric:nth-child(4){background:#eaf4f1}.metric strong{display:block;font-size:23px;direction:ltr;text-align:right}.metric span{font-size:10px;color:#6d786e}.bar{height:8px;background:#e8ece4;border-radius:20px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4c9a6b,#c3d985);border-radius:20px;transition:width .5s}.field{display:flex;flex-direction:column;gap:6px;min-width:0;margin:9px 0}.field label{font-size:11px;color:#657168}input,select,textarea{width:100%;border:1px solid #dfe5dc;border-radius:11px;padding:10px 12px;background:white;color:#24342a;outline:none;font-size:12px}input:focus,select:focus,textarea:focus{border-color:#6fa781;box-shadow:0 0 0 3px #8fbe941c}textarea{min-height:80px;resize:vertical}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.row>*{flex:1}.list{display:grid;gap:9px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fff}.item b{font-size:12px}.item small{display:block;font-size:10px;color:var(--muted);margin-top:4px;line-height:1.7}.empty{padding:23px;border:1px dashed #d9e1d7;border-radius:14px;text-align:center;color:#8a958c;font-size:11px;line-height:2}.notice{padding:12px 14px;border-radius:13px;background:#fff5e9;color:#885a33;font-size:10px;line-height:1.9;border:1px solid #f4e3cf;margin-top:12px}.notice.green{background:#eef6eb;color:#476b4b;border-color:#e0ebdc}.notice.red{background:#fff0ef;color:#914a4b;border-color:#f1d8d6}.food-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.food{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fafbf9}.food b{font-size:12px}.food small{display:block;color:var(--muted);font-size:10px;margin:5px 0}.food .macro{font-size:10px;color:#526357;line-height:1.9}.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.chart{display:flex;align-items:end;gap:8px;height:130px;padding:10px 5px 0;border-bottom:1px solid var(--line)}.chart-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:5px}.chart-col i{display:block;width:70%;max-width:32px;background:linear-gradient(#9fc78b,#397b5a);border-radius:8px 8px 2px 2px;min-height:3px}.chart-col small{font-size:9px;color:#78837a}.mobile-nav{display:none}  
 footer{text-align:center;color:#9aa49a;font-size:10px;padding:25px}  
-.onboard{position:fixed;inset:0;background:linear-gradient(145deg,#172e24,#294d38 55%,#7d9860);z-index:30;display:none;align-items:center;justify-content:center;padding:18px;color:white}.onboard.show{display:flex}.wizard{width:min(560px,100%);background:#fffefa;color:#24342a;border-radius:26px;padding:25px;box-shadow:0 25px 80px #0004}.wizard-top{display:flex;justify-content:space-between;align-items:center;color:#718077;font-size:11px}.wizard h2{font-size:22px;margin:20px 0 7px}.wizard p{font-size:12px;color:#718077;line-height:1.9;margin:0 0 15px}.wizard-progress{height:6px;background:#e8ece4;border-radius:20px;margin-top:14px;overflow:hidden}.wizard-progress i{display:block;height:100%;background:#4b9468;width:0;transition:width .3s}.wizard-actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.wizard-actions button{min-width:100px}.check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.check{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid var(--line);border-radius:10px;font-size:11px}.check input{width:auto;accent-color:#287b5b}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#20392b;color:white;padding:11px 17px;border-radius:30px;opacity:0;transition:.25s;z-index:50;font-size:11px;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}  
+.onboard{position:fixed;inset:0;background:linear-gradient(145deg,#172e24,#294d38 55%,#7d9860);z-index:30;display:none;align-items:center;justify-content:center;padding:18px;color:white}.onboard.show{display:flex}.wizard{width:min(560px,100%);background:#fffefa;color:#24342a;border-radius:26px;padding:25px;box-shadow:0 25px 80px #0004}.wizard-top{display:flex;justify-content:space-between;align-items:center;color:#718077;font-size:11px}.wizard h2{font-size:22px;margin:20px 0 7px}.wizard p{font-size:12px;color:#718077;line-height:1.9;margin:0 0 15px}.wizard-progress{height:6px;background:#e8ece4;border-radius:20px;margin-top:14px;overflow:hidden}.wizard-progress i{display:block;height:100%;background:#4b9468;width:0;transition:width .3s}.wizard-actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.wizard-actions button{min-width:100px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#20392b;color:white;padding:11px 17px;border-radius:30px;opacity:0;transition:.25s;z-index:50;font-size:11px;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}  
 @media(max-width:850px){.shell{grid-template-columns:1fr;margin:14px auto}.sidebar{display:none}.mobile-nav{display:flex;position:fixed;z-index:10;bottom:10px;left:10px;right:10px;background:#1b3025;color:white;border-radius:18px;padding:7px;justify-content:space-around;box-shadow:0 10px 35px #0003}.mobile-nav button{background:transparent;border:0;color:#d9e5d9;font-size:9px;display:grid;gap:3px;justify-items:center;padding:5px}.mobile-nav button.active{color:#d8eca8}.mobile-nav span{font-size:17px}footer{padding-bottom:85px}}  
 @media(max-width:600px){header{padding:12px 15px}.brand b{font-size:17px}.date-chip{display:none}.shell{padding:0 11px}.welcome{padding:20px}.welcome h1{font-size:20px}.welcome-mark{font-size:37px}.span-8,.span-4,.span-6{grid-column:span 12}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.food-results{grid-template-columns:1fr}.profile-grid{grid-template-columns:1fr}.card{padding:15px}.wizard{padding:20px}.wizard h2{font-size:19px}}  
-</style></head>  
+</style>
+</head>  
 <body>  
-<header><div class="brand"><div class="logo">✳</div><div><b>NUTRIX <span>AI</span></b><small>دستیار تغذیه و سلامت</small></div></div><div class="top-right"><div class="date-chip" id="todayDate"></div><button class="avatar" onclick="go('profile')" aria-label="پروفایل">ن</button></div></header>  
+<header>
+  <div class="brand"><div class="logo">✳</div><div><b>NUTRIX <span>AI</span></b><small>دستیار تغذیه و سلامت</small></div></div>
+  <div class="top-right"><div class="date-chip" id="todayDate"></div><button class="avatar" onclick="go('profile')" aria-label="پروفایل">ن</button></div>
+</header>  
+
 <div class="shell">  
-<aside class="sidebar"><div class="nav-label">فضای کاری</div>  
-<button class="nav-btn active" data-page="home" onclick="go('home')"><span class="ico">⌂</span> خانه</button>  
-<button class="nav-btn" data-page="diary" onclick="go('diary')"><span class="ico">🥗</span> ثبت غذا و بانک غذایی</button>  
-<button class="nav-btn" data-page="planner" onclick="go('planner')"><span class="ico">🗓</span> برنامه غذایی</button>  
-<button class="nav-btn" data-page="kitchen" onclick="go('kitchen')"><span class="ico">🍳</span> آشپز هوشمند</button>  
-<button class="nav-btn" data-page="health" onclick="go('health')"><span class="ico">♡</span> سلامت من</button>  
-<button class="nav-btn" data-page="progress" onclick="go('progress')"><span class="ico">📈</span> گزارش و پیشرفت</button>  
-<div class="nav-label">حساب کاربری</div><button class="nav-btn" data-page="profile" onclick="go('profile')"><span class="ico">👤</span> پروفایل من</button>  
-<div class="side-note">🌱 اطلاعات سلامت محرمانه‌اند. این نسخه آزمایشی داده‌ها را فقط در همین مرورگر نگه می‌دارد؛ هنوز حساب کاربری یا فضای ابری امن ندارد.</div></aside>  
+<aside class="sidebar">
+  <div class="nav-label">فضای کاری</div>  
+  <button class="nav-btn active" data-page="home" onclick="go('home')"><span class="ico">⌂</span> خانه</button>  
+  <button class="nav-btn" data-page="diary" onclick="go('diary')"><span class="ico">🥗</span> ثبت غذا و بانک غذایی</button>  
+  <button class="nav-btn" data-page="planner" onclick="go('planner')"><span class="ico">🗓</span> برنامه غذایی</button>  
+  <button class="nav-btn" data-page="kitchen" onclick="go('kitchen')"><span class="ico">🍳</span> آشپز هوشمند</button>  
+  <button class="nav-btn" data-page="health" onclick="go('health')"><span class="ico">♡</span> سلامت من</button>  
+  <button class="nav-btn" data-page="progress" onclick="go('progress')"><span class="ico">📈</span> گزارش و پیشرفت</button>  
+  <div class="nav-label">حساب کاربری</div>
+  <button class="nav-btn" data-page="profile" onclick="go('profile')"><span class="ico">👤</span> پروفایل من</button>  
+  <div class="side-note">🌱 اطلاعات سلامت محرمانه‌اند. داده‌ها فقط در حافظه مرورگر ذخیره می‌شوند.</div>
+</aside>  
+
 <main>  
 <section class="page active" id="page-home">  
-<div class="welcome"><div class="welcome-row"><div><h1>سلام، به NUTRIX خوش اومدی ✨</h1><p>یک نگاه سریع به روزت بنداز و قدم بعدی تغذیه‌ات رو آگاهانه انتخاب کن.</p><div class="row" style="margin-top:15px"><button class="btn light" onclick="go('diary')">＋ ثبت غذا</button><button class="btn" style="background:#ffffff20;border:1px solid #ffffff40" onclick="go('kitchen')">🍲 چی بپزم؟</button></div></div><div class="welcome-mark">🌿</div></div></div>  
-<div class="grid">  
-<div class="card span-8"><div class="heading"><h2>خلاصه امروز</h2><span class="tag" id="homeDate"></span></div><div class="metrics"><div class="metric"><strong id="hCal">۰</strong><span>کالری (kcal)</span></div><div class="metric"><strong id="hPro">۰</strong><span>پروتئین (گرم)</span></div><div class="metric"><strong id="hCarb">۰</strong><span>کربوهیدرات (گرم)</span></div><div class="metric"><strong id="hFat">۰</strong><span>چربی (گرم)</span></div></div><div class="row" style="margin-top:15px"><div><small style="font-size:10px;color:#738075">پیشرفت نسبت به هدف کالری اختیاری</small><div class="bar"><i id="homeBar"></i></div></div><b id="homeGoal" style="font-size:11px"></b></div></div>  
-<div class="card span-4"><div class="heading"><h2>پروفایل تو</h2><span class="tag">خلاصه</span></div><div id="homeProfile" class="hint">هنوز تکمیل نشده</div><button class="btn soft" onclick="go('profile')">مشاهده و ویرایش</button></div>  
-<div class="card span-6"><div class="heading"><h2>میان‌برها</h2></div><div class="list"><button class="item" onclick="go('diary')"><b>🥑 ثبت یک وعده غذایی</b><span>←</span></button><button class="item" onclick="go('planner')"><b>🗓 مشاهده پیشنهادهای غذایی</b><span>←</span></button><button class="item" onclick="go('health')"><b>💊 مدیریت اطلاعات سلامت</b><span>←</span></button></div></div>  
-<div class="card span-6"><div class="heading"><h2>یادآوری مهم</h2></div><p class="hint">ثبت غذا به‌تنهایی تضمین‌کننده سلامت نیست. کیفیت کلی غذا، تنوع، خواب، فعالیت و شرایط پزشکی هم اهمیت دارند.</p><div class="notice green">NUTRIX ابزار ثبت و آگاهی تغذیه‌ای است و جایگزین پزشک، متخصص تغذیه یا داروساز نیست.</div></div>  
-</div></section>  <section class="page" id="page-diary"><div class="heading"><h2>🥗 ثبت غذا و بانک غذایی</h2><span class="tag">فارسی و شمسی</span></div><div class="grid" style="margin-top:0">  
-<div class="card span-12"><p class="hint">نام غذا را فارسی یا انگلیسی جست‌وجو کن. نتایج تا حد امکان با واژه‌نامه فارسی نمایش داده می‌شوند؛ برای غذاهای محلی یا نامشخص، نام منبع هم مشخص می‌شود.</p><div class="row"><div class="field"><label>نام غذا</label><input id="foodSearch" placeholder="مثلاً تخم مرغ، عدس پخته، سینه مرغ"></div><div class="field" style="max-width:150px"><label>مقدار (گرم)</label><input id="foodGrams" type="number" min="1" value="100"></div><button class="btn" style="align-self:end" onclick="searchFoods()">جست‌وجو</button></div><div id="foodSearchStatus" class="hint"></div><div id="foodResults" class="food-results"></div></div>  
-<div class="card span-12"><div class="heading"><h2>دفتر غذایی</h2><input id="diaryDay" type="date" style="max-width:170px" onchange="renderDiary()"></div><div id="diaryList" class="list"></div></div></div></section>  <section class="page" id="page-planner"><div class="heading"><h2>🗓 برنامه غذایی پیشنهادی</h2><span class="tag">پیشنهاد عمومی</span></div><div class="card"><p class="hint">این نسخه می‌تواند یک الگوی عمومی و قابل ویرایش بسازد. برای رژیم درمانی، بیماری‌های پیچیده، داروها، بارداری، اختلالات خوردن یا افراد زیر ۱۸ سال، برنامه خودکار محدودکننده تولید نمی‌کند.</p><div class="row"><div class="field"><label>هدف کلی</label><select id="planGoal"><option>تغذیه متعادل و منظم</option><option>پشتیبانی از فعالیت ورزشی</option><option>تنوع بیشتر در وعده‌ها</option><option>غذاهای اقتصادی</option></select></div><div class="field"><label>بودجه غذایی</label><select id="planBudget"><option>اقتصادی</option><option>متوسط</option><option>آزادتر</option></select></div></div><button class="btn" onclick="makePlan()">ساخت پیشنهاد روزانه</button><div id="planOutput" style="margin-top:15px"></div></div></section>  <section class="page" id="page-kitchen"><div class="heading"><h2>🍳 آشپز هوشمند</h2><span class="tag">با مواد خانه</span></div><div class="card"><p class="hint">مواد موجود در یخچال یا کابینت را با ویرگول جدا کن. این نسخه از چند ترکیب غذایی ساده استفاده می‌کند و پیش از پیشنهاد باید محدودیت‌های ثبت‌شده را بررسی کند.</p><div class="field"><label>مواد غذایی موجود در خانه</label><textarea id="ingredients" placeholder="مثلاً تخم‌مرغ، سیب‌زمینی، گوجه، عدس، ماست"></textarea></div><button class="btn" onclick="suggestMeals()">پیشنهاد غذا</button><div id="mealOutput" style="margin-top:15px"></div><div class="notice">پیشنهادهای این نسخه محدود و مبتنی بر قواعد ساده‌اند؛ هنوز تشخیص هوشمند کامل مواد غذایی یا تحلیل پزشکی دستور پخت فعال نیست.</div></div></section>  <section class="page" id="page-health"><div class="heading"><h2>♡ سلامت من</h2><span class="tag">اطلاعات ثبت‌شده</span></div><div class="card"><p class="hint">اطلاعات این بخش برای شخصی‌سازی یادآوری‌ها و ثبت‌های کاربر است. این نسخه پایگاه جامع بیماری/دارو یا موتور تشخیص تداخل پزشکی ندارد و نباید بر اساس آن دارو یا غذای درمانی تغییر داده شود.</p><div class="profile-grid"><div class="field"><label>بیماری‌ها یا شرایطی که می‌خواهی ثبت کنی</label><textarea id="healthConditions" placeholder="نام بیماری‌ها یا شرایط پزشکی"></textarea></div><div class="field"><label>داروها و مکمل‌های مصرفی</label><textarea id="healthMeds" placeholder="نام دارو، مقدار و زمان مصرف (در صورت تمایل)"></textarea></div><div class="field"><label>غذاها یا مواد غذایی که پزشک گفته محدود کنی</label><textarea id="healthAvoid" placeholder="فقط مواردی که پزشک یا متخصص مشخص کرده است"></textarea></div><div class="field"><label>توضیحات یا حساسیت‌های غذایی</label><textarea id="healthNotes" placeholder="حساسیت، عدم تحمل یا نکته مهم"></textarea></div></div><button class="btn" onclick="saveHealth()">ذخیره اطلاعات سلامت</button><div id="healthSummary" class="hint"></div><div class="notice red">هشدارهای خودکار این نسخه نمی‌توانند تداخل دارو و غذا را با اطمینان بررسی کنند. برای هر دارو، بروشور رسمی و نظر داروساز/پزشک را ملاک قرار بده؛ دوز را خودسرانه تغییر نده.</div></div></section>  <section class="page" id="page-progress"><div class="heading"><h2>📈 گزارش و پیشرفت</h2><span class="tag">تاریخ شمسی</span></div><div class="grid" style="margin-top:0"><div class="card span-6"><div class="heading"><h2>ثبت وزن</h2></div><div class="row"><div class="field"><label>وزن (کیلوگرم)</label><input id="weightLog" type="number" min="10" max="400" step=".1" placeholder="مثلاً ۷۲"></div><button class="btn" style="align-self:end" onclick="addWeight()">ثبت وزن</button></div><div id="weightHistory" class="list"></div></div><div class="card span-6"><div class="heading"><h2>میانگین کالری ثبت‌شده</h2></div><div id="calorieChart" class="chart"></div><p class="hint">نمودار بر اساس ثبت‌های موجود در همین مرورگر است و به‌تنهایی معیار سلامت یا کیفیت رژیم نیست.</p></div><div class="card span-12"><button class="btn line" onclick="exportData()">خروجی پشتیبان اطلاعات (JSON)</button> <button class="btn line" onclick="window.print()">چاپ گزارش</button></div></div></section>  <section class="page" id="page-profile"><div class="heading"><h2>👤 پروفایل من</h2><span class="tag">قابل ویرایش</span></div><div class="card"><div class="profile-grid"><div class="field"><label>سن</label><input id="pAge" type="number" min="1" max="110"></div><div class="field"><label>جنسیت برای تفسیر نمودار رشد (اختیاری)</label><select id="pSex"><option value="">انتخاب نشده</option><option value="female">دختر</option><option value="male">پسر</option></select></div><div class="field"><label>قد (سانتی‌متر)</label><input id="pHeight" type="number" min="50" max="250"></div><div class="field"><label>وزن (کیلوگرم)</label><input id="pWeight" type="number" min="10" max="400" step=".1"></div><div class="field"><label>ورزشکار هستی؟</label><select id="pAthlete"><option value="no">خیر</option><option value="yes">بله</option></select></div><div class="field"><label>سطح فعالیت</label><select id="pLevel"><option value="1">مبتدی</option><option value="2">ورزشکار</option><option value="3">حرفه‌ای</option><option value="4">فوق‌حرفه‌ای</option><option value="5">بیش از ۷ جلسه در هفته</option></select></div><div class="field"><label>رژیم خاص داری؟</label><select id="pDiet"><option value="none">خیر</option><option>گیاه‌خواری</option><option>وگان</option><option>بدون گلوتن</option><option>بدون لاکتوز</option><option>کم‌کربوهیدرات</option><option>سایر / شخصی</option></select></div><div class="field"><label>بودجه غذایی</label><select id="pBudget"><option>اقتصادی</option><option>متوسط</option><option>آزادتر</option></select></div><div class="field"><label>هدف شخصی</label><select id="pGoal"><option>تغذیه متعادل</option><option>پشتیبانی از ورزش</option><option>تنوع غذایی</option><option>مدیریت هزینه</option></select></div></div><button class="btn" onclick="saveProfile()">ذخیره تغییرات</button><div id="bmiResult" class="notice green"></div><div class="notice">BMI فقط شاخص غربالگری است. برای افراد زیر ۱۸ سال، تفسیر به سن دقیق، جنسیت و نمودار رشد معتبر نیاز دارد؛ این نسخه فقط عدد BMI را نشان می‌دهد و دسته‌بندی بزرگسالان را برای نوجوانان اعمال نمی‌کند.</div></div></section>  
-</main></div>  
-<nav class="mobile-nav"><button class="active" data-page="home" onclick="go('home')"><span>⌂</span>خانه</button><button data-page="diary" onclick="go('diary')"><span>🥗</span>غذا</button><button data-page="kitchen" onclick="go('kitchen')"><span>🍳</span>آشپز</button><button data-page="health" onclick="go('health')"><span>♡</span>سلامت</button><button data-page="profile" onclick="go('profile')"><span>👤</span>پروفایل</button></nav>  
-<div class="onboard" id="onboard"><div class="wizard"><div class="wizard-top"><b>NUTRIX AI · راه‌اندازی اولیه</b><span id="stepCount">۱ از ۸</span></div><div class="wizard-progress"><i id="stepBar"></i></div><h2 id="stepTitle"></h2><p id="stepDesc"></p><div id="stepContent"></div><div class="wizard-actions"><button class="btn line" id="prevStep" onclick="prevWizard()">قبلی</button><button class="btn" id="nextStep" onclick="nextWizard()">ادامه</button></div></div></div>  
+  <div class="welcome">
+    <div class="welcome-row">
+      <div>
+        <h1>سلام، به NUTRIX خوش اومدی ✨</h1>
+        <p>یک نگاه سریع به روزت بنداز و قدم بعدی تغذیه‌ات رو آگاهانه انتخاب کن.</p>
+        <div class="row" style="margin-top:15px">
+          <button class="btn light" onclick="go('diary')">＋ ثبت غذا</button>
+          <button class="btn" style="background:#ffffff20;border:1px solid #ffffff40" onclick="go('kitchen')">🍲 چی بپزم؟</button>
+        </div>
+      </div>
+      <div class="welcome-mark">🌿</div>
+    </div>
+  </div>  
+  <div class="grid">  
+    <div class="card span-8">
+      <div class="heading"><h2>خلاصه امروز</h2><span class="tag" id="homeDate"></span></div>
+      <div class="metrics">
+        <div class="metric"><strong id="hCal">۰</strong><span>کالری (kcal)</span></div>
+        <div class="metric"><strong id="hPro">۰</strong><span>پروتئین (گرم)</span></div>
+        <div class="metric"><strong id="hCarb">۰</strong><span>کربوهیدرات (گرم)</span></div>
+        <div class="metric"><strong id="hFat">۰</strong><span>چربی (گرم)</span></div>
+      </div>
+      <div class="row" style="margin-top:15px">
+        <div>
+          <small style="font-size:10px;color:#738075">پیشرفت نسبت به هدف روزانه</small>
+          <div class="bar"><i id="homeBar"></i></div>
+        </div>
+        <b id="homeGoal" style="font-size:11px"></b>
+      </div>
+    </div>  
+    <div class="card span-4">
+      <div class="heading"><h2>پروفایل تو</h2><span class="tag">خلاصه</span></div>
+      <div id="homeProfile" class="hint">هنوز تکمیل نشده</div>
+      <button class="btn soft" onclick="go('profile')">مشاهده و ویرایش</button>
+    </div>  
+    <div class="card span-6">
+      <div class="heading"><h2>میان‌برها</h2></div>
+      <div class="list">
+        <button class="item" onclick="go('diary')"><b>🥑 ثبت یک وعده غذایی</b><span>←</span></button>
+        <button class="item" onclick="go('planner')"><b>🗓 پیشنهاد برنامه روزانه</b><span>←</span></button>
+        <button class="item" onclick="go('health')"><b>💊 مدیریت اطلاعات سلامت</b><span>←</span></button>
+      </div>
+    </div>  
+    <div class="card span-6">
+      <div class="heading"><h2>یادآوری سلامت</h2></div>
+      <p class="hint">کیفیت مواد غذایی، تعادل اسیدیته، خواب منظم و عدم استرس نقشی حیاتی در سلامت و عملکرد گوارش دارند.</p>
+      <div class="notice green">NUTRIX ابزار ثبت و آگاهی تغذیه‌ای است و جایگزین تشخیص پزشک و متخصص نیست.</div>
+    </div>  
+  </div>
+</section>  
+
+<section class="page" id="page-diary">
+  <div class="heading"><h2>🥗 ثبت غذا و بانک غذایی</h2><span class="tag">پشتیبانی آنلاین و آفلاین</span></div>
+  <div class="grid" style="margin-top:0">  
+    <div class="card span-12">
+      <p class="hint">نام غذا را جست‌وجو کنید (مثلاً: سینه مرغ، عدس، تخم‌مرغ، برنج، نان سنگک).</p>
+      <div class="row">
+        <div class="field"><label>نام غذا</label><input id="foodSearch" placeholder="مثلاً برنج کته، عدس پخته، تخم مرغ"></div>
+        <div class="field" style="max-width:150px"><label>مقدار (گرم)</label><input id="foodGrams" type="number" min="1" value="100"></div>
+        <button class="btn" style="align-self:end" onclick="searchFoods()">جست‌وجو</button>
+      </div>
+      <div id="foodSearchStatus" class="hint"></div>
+      <div id="foodResults" class="food-results"></div>
+    </div>  
+    <div class="card span-12">
+      <div class="heading"><h2>دفتر غذایی روزانه</h2><input id="diaryDay" type="date" style="max-width:170px" onchange="renderDiary()"></div>
+      <div id="diaryList" class="list"></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-planner">
+  <div class="heading"><h2>🗓 برنامه غذایی پیشنهادی</h2><span class="tag">الگوی استاندارد</span></div>
+  <div class="card">
+    <div class="row">
+      <div class="field"><label>هدف کلی</label><select id="planGoal"><option>تغذیه متعادل و منظم</option><option>پشتیبانی از فعالیت ورزشی</option><option>تنوع بیشتر در وعده‌ها</option><option>غذاهای اقتصادی و ساده</option></select></div>
+      <div class="field"><label>بودجه غذایی</label><select id="planBudget"><option>اقتصادی</option><option>متوسط</option><option>آزادتر</option></select></div>
+    </div>
+    <button class="btn" onclick="makePlan()">ساخت الگوی روزانه</button>
+    <div id="planOutput" style="margin-top:15px"></div>
+  </div>
+</section>
+
+<section class="page" id="page-kitchen">
+  <div class="heading"><h2>🍳 آشپز هوشمند</h2><span class="tag">پیشنهاد بر اساس مواد موجود</span></div>
+  <div class="card">
+    <div class="field"><label>مواد موجود را وارد کنید (با کاما جدا کنید)</label><textarea id="ingredients" placeholder="مثلاً: مرغ، عدس، هویج، ماست، تخم مرغ"></textarea></div>
+    <button class="btn" onclick="suggestMeals()">پیشنهاد غذا</button>
+    <div id="mealOutput" style="margin-top:15px"></div>
+  </div>
+</section>
+
+<section class="page" id="page-health">
+  <div class="heading"><h2>♡ سلامت من</h2><span class="tag">پرونده پزشکی شخصی</span></div>
+  <div class="card">
+    <div class="profile-grid">
+      <div class="field"><label>بیماری‌ها یا شرایط پزشکی</label><textarea id="healthConditions" placeholder="مثلاً رفلاکس معده، کم‌خونی و..."></textarea></div>
+      <div class="field"><label>داروها و مکمل‌های مصرفی</label><textarea id="healthMeds" placeholder="نام داروها و دوز مصرفی"></textarea></div>
+      <div class="field"><label>پرهیزهای غذایی تجویزشده</label><textarea id="healthAvoid" placeholder="غذاهای اسیدی، سرخ‌کردنی، گوجه‌فرنگی و..."></textarea></div>
+      <div class="field"><label>حساسیت‌ها یا یادداشت ویژه</label><textarea id="healthNotes" placeholder="سایر نکات"></textarea></div>
+    </div>
+    <button class="btn" onclick="saveHealth()">ذخیره اطلاعات سلامت</button>
+    <div id="healthSummary" class="hint"></div>
+  </div>
+</section>
+
+<section class="page" id="page-progress">
+  <div class="heading"><h2>📈 گزارش و پیشرفت</h2><span class="tag">روند وزنی و کالری</span></div>
+  <div class="grid" style="margin-top:0">
+    <div class="card span-6">
+      <div class="heading"><h2>ثبت وزن</h2></div>
+      <div class="row">
+        <div class="field"><label>وزن (کیلوگرم)</label><input id="weightLog" type="number" min="10" max="400" step=".1" placeholder="مثلاً ۶۵"></div>
+        <button class="btn" style="align-self:end" onclick="addWeight()">ثبت وزن</button>
+      </div>
+      <div id="weightHistory" class="list" style="margin-top:12px"></div>
+    </div>
+    <div class="card span-6">
+      <div class="heading"><h2>کالری دریافتی ۷ روز اخیر</h2></div>
+      <div id="calorieChart" class="chart"></div>
+    </div>
+    <div class="card span-12">
+      <button class="btn line" onclick="exportData()">خروجی فایل پشتیبان (JSON)</button> 
+      <button class="btn line" onclick="window.print()">چاپ کارنامه سلامت</button>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-profile">
+  <div class="heading"><h2>👤 پروفایل کاربری</h2><span class="tag">تنظیمات بدنی</span></div>
+  <div class="card">
+    <div class="profile-grid">
+      <div class="field"><label>سن</label><input id="pAge" type="number" min="1" max="110"></div>
+      <div class="field"><label>جنسیت</label><select id="pSex"><option value="">انتخاب نشده</option><option value="female">زن</option><option value="male">مرد</option></select></div>
+      <div class="field"><label>قد (سانتی‌متر)</label><input id="pHeight" type="number" min="50" max="250"></div>
+      <div class="field"><label>وزن (کیلوگرم)</label><input id="pWeight" type="number" min="10" max="400" step=".1"></div>
+      <div class="field"><label>هدف دریافت کالری روزانه</label><input id="pCalGoal" type="number" placeholder="مثلاً ۲۰۰۰"></div>
+      <div class="field"><label>سطح فعالیت روزانه</label><select id="pLevel"><option value="1">سبک (کار اداری و کم‌تحرک)</option><option value="2">متوسط (ورزش ۱ تا ۳ جلسه)</option><option value="3">فعال (ورزش مداوم)</option></select></div>
+    </div>
+    <button class="btn" onclick="saveProfile()">ذخیره مشخصات</button>
+    <div id="bmiResult" class="notice green" style="display:none"></div>
+  </div>
+</section>
+</main>
+</div>  
+
+<nav class="mobile-nav">
+  <button class="active" data-page="home" onclick="go('home')"><span>⌂</span>خانه</button>
+  <button data-page="diary" onclick="go('diary')"><span>🥗</span>غذا</button>
+  <button data-page="kitchen" onclick="go('kitchen')"><span>🍳</span>آشپز</button>
+  <button data-page="health" onclick="go('health')"><span>♡</span>سلامت</button>
+  <button data-page="profile" onclick="go('profile')"><span>👤</span>پروفایل</button>
+</nav>  
+
 <div class="toast" id="toast"></div>  
+
 <script>  
-const $=id=>document.getElementById(id),KEY='nutrix_ai_full_v1';  
-let data=load(),wizardStep=0,wizard={age:'',sex:'',height:'',weight:'',athlete:'no',level:'2',diet:'none',budget:'اقتصادی',goal:'تغذیه متعادل',conditions:'',meds:'',avoid:'',notes:''};  
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||{profile:{},health:{},diary:{},weights:[]}}catch{return{profile:{},health:{},diary:{},weights:[]}}}  
-function save(){try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch{toast('فضای ذخیره‌سازی مرورگر کافی نیست.');return false}}  
-function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2500)}  
-function faNum(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d])}  
-function todayISO(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}  
-function jalali(iso){if(!iso)return'';let [y,m,d]=iso.split('-').map(Number);try{return new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'long',day:'numeric'}).format(new Date(y,m-1,d))}catch{return iso}}  
-$('todayDate').textContent=jalali(todayISO());$('homeDate').textContent=jalali(todayISO());$('diaryDay').value=todayISO();  
-function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+id).classList.add('active');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='diary')renderDiary();if(id==='progress')renderProgress();if(id==='profile')fillProfile();if(id==='health')fillHealth();window.scrollTo({top:0,behavior:'smooth'})}  
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}  
-const wizardSteps=[  
-['خوش اومدی 🌱','برای اینکه برنامه تجربه مناسب‌تری بسازد، چند سؤال کوتاه می‌پرسیم. پاسخ‌های اختیاری را می‌توانی خالی بگذاری.','basic'],  
-['فعالیت و هدف','سطح فعالیت و هدف کلی‌ات را مشخص کن.','activity'],  
-['رژیم غذایی و بودجه','اگر رژیم خاصی نداری، گزینه «خیر» را انتخاب کن.','diet'],  
-['بیماری‌ها و شرایط سلامت','فقط اطلاعاتی را وارد کن که مایل به ثبت آن هستی.','conditions'],  
-['داروها و مکمل‌ها','نام داروها و مکمل‌ها را می‌توانی ثبت کنی؛ این نسخه تداخل‌ها را به‌طور پزشکی ارزیابی نمی‌کند.','meds'],  
-['محدودیت‌ها و حساسیت‌ها','مواردی را وارد کن که متخصص یا پزشک برایت مشخص کرده است.','avoid'],  
-['بازبینی اطلاعات','اطلاعات را بررسی کن؛ بعداً از بخش پروفایل و سلامت می‌توانی تغییرشان بدهی.','review']  
-];  
-function renderWizard(){let s=wizardSteps[wizardStep];$('stepCount').textContent=faNum(wizardStep+1)+' از '+faNum(wizardSteps.length);$('stepBar').style.width=((wizardStep+1)/wizardSteps.length*100)+'%';$('stepTitle').textContent=s[0];$('stepDesc').textContent=s[1];$('prevStep').style.visibility=wizardStep===0?'hidden':'visible';$('nextStep').textContent=wizardStep===wizardSteps.length-1?'ذخیره و ورود':'ادامه';let c='';  
-if(s[2]==='basic')c=`<div class="profile-grid">${wizInput('سن (سال)','age','number','مثلاً ۱۸')}${wizInput('قد (سانتی‌متر)','height','number','مثلاً ۱۷۰')}${wizInput('وزن (کیلوگرم)','weight','number','مثلاً ۶۵')}<div class="field"><label>جنسیت (برای نمودار رشد زیر ۱۸ سال)</label><select id="w-sex"><option value="">ترجیح می‌دهم نگویم</option><option value="female">دختر</option><option value="male">پسر</option></select></div></div>`;  
-if(s[2]==='activity')c=`<div class="field"><label>ورزشکار هستی؟</label><select id="w-athlete"><option value="no">خیر</option><option value="yes">بله</option></select></div><div class="field"><label>سطح فعالیت</label><select id="w-level"><option value="1">مبتدی · ۱ تا ۲ جلسه</option><option value="2">ورزشکار · ۲ تا ۳ جلسه</option><option value="3">حرفه‌ای · ۳ تا ۵ جلسه</option><option value="4">فوق‌حرفه‌ای · ۵ تا ۷ جلسه</option><option value="5">بیش از ۷ جلسه</option></select></div><div class="field"><label>هدف</label><select id="w-goal"><option>تغذیه متعادل</option><option>پشتیبانی از ورزش</option><option>تنوع غذایی</option><option>مدیریت هزینه</option></select></div>`;  
-if(s[2]==='diet')c=`<div class="field"><label>رژیم خاص</label><select id="w-diet"><option value="none">خیر، رژیم خاصی ندارم</option><option>گیاه‌خواری</option><option>وگان</option><option>بدون گلوتن</option><option>بدون لاکتوز</option><option>کم‌کربوهیدرات</option><option>سایر / شخصی</option></select></div><div class="field"><label>بودجه غذایی</label><select id="w-budget"><option>اقتصادی</option><option>متوسط</option><option>آزادتر</option></select></div>`;  
-if(s[2]==='conditions')c=`<div class="field"><label>نام بیماری‌ها یا شرایط پزشکی (اختیاری)</label><textarea id="w-conditions" placeholder="مثلاً مواردی که پزشک تشخیص داده است"></textarea></div>`;  
-if(s[2]==='meds')c=`<div class="field"><label>نام داروها و مکمل‌ها (اختیاری)</label><textarea id="w-meds" placeholder="نام دارو، مقدار و زمان مصرف در صورت تمایل"></textarea></div>`;  
-if(s[2]==='avoid')c=`<div class="field"><label>مواد غذایی محدودشده توسط متخصص یا حساسیت‌ها</label><textarea id="w-avoid" placeholder="مثلاً حساسیت غذایی یا محدودیت تجویزشده"></textarea></div><div class="field"><label>توضیحات دیگر (اختیاری)</label><textarea id="w-notes"></textarea></div>`;  
-if(s[2]==='review')c=`<div class="notice green">پروفایل پایه: ${esc(wizard.age||'—')} سال · ${esc(wizard.height||'—')} سانتی‌متر · ${esc(wizard.weight||'—')} کیلوگرم<br>هدف: ${esc(wizard.goal)} · رژیم: ${esc(wizard.diet==='none'?'بدون رژیم خاص':wizard.diet)}<br>بیماری‌ها: ${esc(wizard.conditions||'ثبت نشده')}<br>داروها: ${esc(wizard.meds||'ثبت نشده')}</div><p class="hint">با انتخاب ذخیره، اطلاعات در حافظه همین مرورگر ذخیره می‌شوند. روی دستگاه مشترک، اطلاعات سلامت را وارد نکن.</p>`;  
-$('stepContent').innerHTML=c;restoreWizardFields(s[2])}  
-function wizInput(label,id,type,ph){return `<div class="field"><label>${label}</label><input id="w-${id}" type="${type}" placeholder="${ph}" value="${esc(wizard[id])}"></div>`}  
-function restoreWizardFields(type){let map={basic:['sex'],activity:['athlete','level','goal'],diet:['diet','budget'],conditions:['conditions'],meds:['meds'],avoid:['avoid','notes']};(map[type]||[]).forEach(k=>{let el=$('w-'+k);if(el)el.value=wizard[k]})}  
-function collectWizard(){let s=wizardSteps[wizardStep][2],keys={basic:['age','height','weight','sex'],activity:['athlete','level','goal'],diet:['diet','budget'],conditions:['conditions'],meds:['meds'],avoid:['avoid','notes']}[s]||[];keys.forEach(k=>{let el=$('w-'+k);if(el)wizard[k]=el.value})}  
-function nextWizard(){collectWizard();if(wizardStep===0&&wizard.age&&(+wizard.age<1||+wizard.age>110)){toast('سن معتبر وارد کن.');return}if(wizardStep===0&&wizard.height&&(+wizard.height<50||+wizard.height>250)){toast('قد معتبر وارد کن.');return}if(wizardStep===wizardSteps.length-1){data.profile={...wizard,complete:true};data.health={conditions:wizard.conditions,meds:wizard.meds,avoid:wizard.avoid,notes:wizard.notes};save();$('onboard').classList.remove('show');init();toast('پروفایل اولیه ذخیره شد 🌿');return}wizardStep++;renderWizard()}  
-function prevWizard(){collectWizard();if(wizardStep>0){wizardStep--;renderWizard()}}  
-if(!data.profile?.complete){$('onboard').classList.add('show');renderWizard()}else init();  
-function init(){fillProfile();fillHealth();renderHome();renderDiary();renderProgress();$('diaryDay').value=todayISO()}  
-function fillProfile(){let p=data.profile||{};['age','sex','height','weight','athlete','level','diet','budget','goal'].forEach(k=>{let el=$('p'+k[0].toUpperCase()+k.slice(1));if(el)el.value=p[k]??(k==='athlete'?'no':k==='level'?'2':k==='diet'?'none':k==='budget'?'اقتصادی':k==='goal'?'تغذیه متعادل':'')});let bmi=p.height&&p.weight?(+p.weight/((+p.height/100)**2)).toFixed(1):null;$('bmiResult').textContent=bmi?`BMI فعلی: ${faNum(bmi)} · ${+p.age<18?'برای افراد زیر ۱۸ سال، دسته‌بندی نیازمند نمودار رشد معتبر متناسب با سن و جنسیت است.':'برای بزرگسالان، محدوده‌های رایج BMI فقط غربالگری هستند و تشخیص پزشکی محسوب نمی‌شوند.'}`:'برای نمایش BMI، قد و وزن را ثبت کن.'}  
-function saveProfile(){let p=data.profile||{};['age','sex','height','weight','athlete','level','diet','budget','goal'].forEach(k=>{let el=$('p'+k[0].toUpperCase()+k.slice(1));if(el)p[k]=el.value});if(p.age&&(+p.age<1||+p.age>110)||p.height&&(+p.height<50||+p.height>250)||p.weight&&(+p.weight<10||+p.weight>400)){toast('یکی از مقادیر خارج از محدوده معتبر است.');return}data.profile=p;save();fillProfile();renderHome();toast('پروفایل به‌روزرسانی شد')}  
-function fillHealth(){let h=data.health||{};[['healthConditions','conditions'],['healthMeds','meds'],['healthAvoid','avoid'],['healthNotes','notes']].forEach(([id,k])=>$(id).value=h[k]||'');$('healthSummary').textContent=h.conditions||h.meds?'اطلاعات سلامت ثبت‌شده در این مرورگر موجود است.':'هنوز اطلاعاتی ثبت نشده است.'}  
-function saveHealth(){data.health={conditions:$('healthConditions').value,meds:$('healthMeds').value,avoid:$('healthAvoid').value,notes:$('healthNotes').value};save();$('healthSummary').textContent='اطلاعات سلامت ذخیره شد.';toast('اطلاعات سلامت ذخیره شد')}  
-function diaryFor(day){return data.diary[day]||[]}  
-function renderHome(){let e=diaryFor(todayISO()),sum=k=>e.reduce((a,x)=>a+(Number(x[k])||0),0),p=data.profile||{};$('hCal').textContent=faNum(Math.round(sum('cal')));$('hPro').textContent=faNum(sum('protein').toFixed(1));$('hCarb').textContent=faNum(sum('carbs').toFixed(1));$('hFat').textContent=faNum(sum('fat').toFixed(1));let goal=Number(p.calorieGoal)||0;$('homeBar').style.width=goal?Math.min(100,sum('cal')/goal*100)+'%':'0%';$('homeGoal').textContent=goal?`${faNum(Math.round(sum('cal')))} / ${faNum(goal)}`:'هدف ثبت نشده';$('homeProfile').innerHTML=p.age?`${faNum(p.age)} سال · ${faNum(p.height||'—')} سانتی‌متر · ${faNum(p.weight||'—')} کیلوگرم<br>هدف: ${esc(p.goal||'—')}`:'پروفایل تکمیل نشده'}  
-function renderDiary(){let day=$('diaryDay').value||todayISO(),list=diaryFor(day);$('diaryList').innerHTML=list.length?list.map((x,i)=>`<div class="item"><div><b>${esc(x.name)}</b><small>${faNum(x.grams)} گرم · ${faNum(x.cal)} کیلوکالری · پروتئین ${faNum(x.protein)} گرم</small></div><button class="btn danger" onclick="removeFood('${day}',${i})">حذف</button></div>`).join(''):'<div class="empty">برای این روز هنوز غذایی ثبت نشده است.</div>'}  
-function removeFood(day,i){data.diary[day].splice(i,1);save();renderDiary();renderHome()}  
-const persianFoods={'chicken breast':'سینه مرغ','chicken, broilers or fryers, breast, meat only, raw':'سینه مرغ خام','egg, whole, raw, fresh':'تخم‌مرغ کامل خام','egg':'تخم‌مرغ','lentils':'عدس','lentils, mature seeds, cooked, boiled':'عدس پخته','rice':'برنج','rice, white, long-grain, regular, enriched, cooked':'برنج سفید پخته','potato':'سیب‌زمینی','banana':'موز','apple':'سیب','milk':'شیر','yogurt':'ماست','greek yogurt':'ماست یونانی','tomato':'گوجه‌فرنگی','cucumber':'خیار','oats':'جو دوسر','soybeans':'دانه سویا','chickpeas':'نخود','bread':'نان','almonds':'بادام','walnuts':'گردو','tuna':'تن ماهی','salmon':'ماهی سالمون','broccoli':'بروکلی','spinach':'اسفناج','carrot':'هویج','onion':'پیاز','orange':'پرتقال','dates':'خرما','peanut butter':'کره بادام‌زمینی'};  
-function normalize(s){return s.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').trim()}  
-function english(q){let map=[['سینه مرغ','chicken breast'],['تخم مرغ','egg whole raw'],['تخم‌مرغ','egg whole raw'],['عدس','lentils cooked'],['برنج','rice cooked'],['سیب زمینی','potato'],['سیب‌زمینی','potato'],['گوجه','tomato'],['خیار','cucumber'],['شیر','milk'],['ماست','yogurt'],['جو دوسر','oats'],['سویا','soybeans'],['نخود','chickpeas'],['موز','banana'],['سیب','apple'],['بادام','almonds'],['گردو','walnuts'],['تن ماهی','tuna'],['اسفناج','spinach'],['بروکلی','broccoli'],['هویج','carrot']];let n=normalize(q);for(let [fa,en] of map)if(n.includes(fa))return en;return q}  
-function translateFood(n){let low=normalize(n);for(let [en,fa] of Object.entries(persianFoods))if(low===en||low.startsWith(en+','))return fa;return n}  
-let currentFoods=[];  
-async function searchFoods(){let q=$('foodSearch').value.trim();if(!q){toast('نام غذا را بنویس');return}$('foodSearchStatus').textContent='در حال جست‌وجو در منابع غذایی…';$('foodResults').innerHTML='';let term=english(q);try{let url='https://api.nal.usda.gov/fdc/v1/foods/search?api_key=DEMO_KEY&query='+encodeURIComponent(term)+'&pageSize=8';let r=await fetch(url);if(!r.ok)throw Error();let j=await r.json();currentFoods=(j.foods||[]).map(f=>{let ns=f.foodNutrients||[],v=id=>{let x=ns.find(n=>n.nutrientId===id);return x?Number(x.value):null};return{name:translateFood(f.description),original:f.description,cal:v(1008),protein:v(1003),carbs:v(1005),fat:v(1004),fiber:v(1079),source:'USDA'}}).filter(f=>[f.cal,f.protein,f.carbs,f.fat].every(x=>x!==null));if(!currentFoods.length)throw Error()}catch{ $('foodSearchStatus').textContent='جست‌وجو انجام نشد یا نتیجه کامل پیدا نشد. اینترنت را بررسی کن یا نام دیگری را امتحان کن.';return}  
-$('foodSearchStatus').textContent=`${faNum(currentFoods.length)} نتیجه پیدا شد. نام اصلی منبع برای بررسی دقت در جزئیات حفظ شده است.`;$('foodResults').innerHTML=currentFoods.map((f,i)=>`<article class="food"><b>${esc(f.name)}</b><small>نام منبع: ${esc(f.original)}</small><div class="macro">هر ۱۰۰ گرم: ${faNum(f.cal)} کیلوکالری · پروتئین ${faNum(f.protein)}g · کربوهیدرات ${faNum(f.carbs)}g · چربی ${faNum(f.fat)}g</div><button class="btn soft" style="margin-top:8px" onclick="addFood(${i})">ثبت این غذا</button></article>`).join('')}  
-function addFood(i){let f=currentFoods[i],grams=Number($('foodGrams').value)||100;if(!f||grams<=0||grams>10000){toast('مقدار گرم معتبر وارد کن');return}let factor=grams/100,day=$('diaryDay').value||todayISO();data.diary[day]=diaryFor(day);data.diary[day].push({name:f.name,grams,cal:+(f.cal*factor).toFixed(1),protein:+(f.protein*factor).toFixed(1),carbs:+(f.carbs*factor).toFixed(1),fat:+(f.fat*factor).toFixed(1),fiber:f.fiber===null?null:+(f.fiber*factor).toFixed(1)});save();renderDiary();renderHome();toast('غذا ثبت شد')}  
-function makePlan(){let p=data.profile||{},h=data.health||{};if(+p.age<18||h.conditions||h.meds){$('planOutput').innerHTML='<div class="notice">به‌دلیل سن زیر ۱۸ سال یا وجود اطلاعات بیماری/دارو، این نسخه برنامه غذایی شخصی یا محدودکننده خودکار تولید نمی‌کند. می‌توانی از پیشنهادهای عمومی و غیرمحدودکننده با نظارت والد/متخصص استفاده کنی.</div>';return}let budget=$('planBudget').value,goal=$('planGoal').value,cheap=budget==='اقتصادی';let meals=[['صبحانه',cheap?'نان، تخم‌مرغ و خیار':'ماست، جو دوسر و میوه'],['ناهار',cheap?'عدس‌پلو با سالاد':'مرغ یا حبوبات با برنج و سبزیجات'],['میان‌وعده','یک میوه و مقداری مغزها در صورت دسترسی'],['شام',cheap?'املت گوجه با نان':'خوراک لوبیا یا املت سبزیجات']];$('planOutput').innerHTML=`<div class="notice green">الگوی عمومی برای هدف «${esc(goal)}» و بودجه «${esc(budget)}». مقدار غذا را بر اساس اشتها، نیاز فردی و راهنمای متخصص تنظیم کن.</div><div class="list" style="margin-top:10px">${meals.map(m=>`<div class="item"><div><b>${m[0]}</b><small>${m[1]}</small></div></div>`).join('')}</div>`}  
-function suggestMeals(){let raw=normalize($('ingredients').value);if(!raw){toast('مواد موجود را وارد کن');return}let h=data.health||{},avoid=normalize(h.avoid||'');let candidates=[{name:'املت سبزیجات',keys:['تخم','گوجه','پیاز'],desc:'تخم‌مرغ را با گوجه و سبزیجات دلخواه بپز.'},{name:'خوراک عدس',keys:['عدس','پیاز','هویج'],desc:'عدس را با پیاز و هویج بپز تا نرم شود.'},{name:'مرغ و سبزیجات',keys:['مرغ','هویج','سیب زمینی','کدو'],desc:'مرغ را کامل بپز و با سبزیجات همراه کن.'},{name:'سالاد نخود',keys:['نخود','خیار','گوجه'],desc:'نخود پخته را با خیار و گوجه ترکیب کن.'},{name:'سیب‌زمینی و ماست',keys:['سیب زمینی','ماست','خیار'],desc:'سیب‌زمینی پخته را کنار ماست و خیار سرو کن.'}];let matches=candidates.filter(c=>c.keys.filter(k=>raw.includes(k)).length>=2);let filtered=matches.filter(c=>!c.keys.some(k=>avoid.includes(k)));if(!filtered.length){$('mealOutput').innerHTML='<div class="notice">با مواد واردشده پیشنهاد مطمئنی از فهرست محدود این نسخه پیدا نشد. مواد بیشتر یا جایگزین‌های مجاز را وارد کن. محدودیت‌های پزشکی را با متخصص بررسی کن.</div>';return}$('mealOutput').innerHTML=filtered.map(c=>`<div class="item" style="margin-top:8px"><div><b>🍽 ${c.name}</b><small>${c.desc}</small></div><span class="tag">پیشنهاد اولیه</span></div>`).join('')+(h.conditions||h.meds?'<div class="notice red">چون اطلاعات بیماری یا دارو ثبت شده، این پیشنهادها از نظر پزشکی یا تداخل دارویی تأیید نشده‌اند؛ پیش از انتخاب، با محدودیت‌های تجویزشده و داروساز/متخصص تطبیق بده.</div>':'')}  
-function addWeight(){let w=Number($('weightLog').value);if(w<10||w>400){toast('وزن معتبر وارد کن');return}data.weights=data.weights||[];data.weights.push({date:todayISO(),weight:w});data.profile.weight=w;save();$('weightLog').value='';fillProfile();renderHome();renderProgress();toast('وزن ثبت شد')}  
-function renderProgress(){let ws=data.weights||[];$('weightHistory').innerHTML=ws.length?ws.slice(-8).reverse().map(x=>`<div class="item"><b>${faNum(x.weight)} کیلوگرم</b><small>${jalali(x.date)}</small></div>`).join(''):'<div class="empty">هنوز وزنی ثبت نشده است.</div>';let days=Array.from({length:7},(_,i)=>{let d=new Date();d.setDate(d.getDate()-6+i);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`});let vals=days.map(d=>diaryFor(d).reduce((a,x)=>a+x.cal,0)),max=Math.max(1,...vals);$('calorieChart').innerHTML=vals.map((v,i)=>`<div class="chart-col"><i style="height:${Math.max(3,v/max*85)}%"></i><small>${jalali(days[i]).split(' ')[0]}</small></div>`).join('')}  
-function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='nutrix-backup.json';a.click();URL.revokeObjectURL(url)}  
-</script></body></html>
+const $ = id => document.getElementById(id);
+const KEY = 'nutrix_ai_full_v2';  
+
+// دیتابیس بومی آفلاین برای در دسترس بودن همیشگی
+const localFoodDB = [
+  { name: 'نان سنگک', cal: 260, protein: 9, carbs: 52, fat: 1.5 },
+  { name: 'نان لواش', cal: 280, protein: 8, carbs: 58, fat: 1.2 },
+  { name: 'برنج سفید پخته (کته)', cal: 130, protein: 2.7, carbs: 28, fat: 0.3 },
+  { name: 'سینه مرغ پخته', cal: 165, protein: 31, carbs: 0, fat: 3.6 },
+  { name: 'تخم‌مرغ آب‌پز', cal: 155, protein: 12.6, carbs: 1.1, fat: 10.6 },
+  { name: 'عدس پخته', cal: 116, protein: 9, carbs: 20, fat: 0.4 },
+  { name: 'ماست کم‌چرب', cal: 63, protein: 5.3, carbs: 7, fat: 1.5 },
+  { name: 'سیب‌زمینی آب‌پز', cal: 87, protein: 1.9, carbs: 20, fat: 0.1 },
+  { name: 'موز', cal: 89, protein: 1.1, carbs: 23, fat: 0.3 },
+  { name: 'سیب', cal: 52, protein: 0.3, carbs: 14, fat: 0.2 },
+  { name: 'پنیر صبحانه', cal: 240, protein: 14, carbs: 2, fat: 20 },
+  { name: 'گردو', cal: 654, protein: 15, carbs: 14, fat: 65 }
+];
+
+let data = load();
+
+function load(){
+  try{
+    return JSON.parse(localStorage.getItem(KEY)) || { profile:{}, health:{}, diary:{}, weights:[] };
+  }catch{
+    return { profile:{}, health:{}, diary:{}, weights:[] };
+  }
+}
+
+function save(){
+  try{
+    localStorage.setItem(KEY, JSON.stringify(data));
+    return true;
+  }catch{
+    toast('خطا در ذخیره‌سازی حافظه مرورگر');
+    return false;
+  }
+}
+
+function toast(t){
+  $('toast').textContent = t;
+  $('toast').classList.add('show');
+  setTimeout(() => $('toast').classList.remove('show'), 2500);
+}
+
+function faNum(n){
+  return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d]);
+}
+
+function todayISO(){
+  let d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function jalali(iso){
+  if(!iso) return '';
+  let [y,m,d] = iso.split('-').map(Number);
+  try{
+    return new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'long',day:'numeric'}).format(new Date(y,m-1,d));
+  }catch{
+    return iso;
+  }
+}
+
+$('todayDate').textContent = jalali(todayISO());
+$('homeDate').textContent = jalali(todayISO());
+$('diaryDay').value = todayISO();
+
+function go(id){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  $('page-'+id).classList.add('active');
+  document.querySelectorAll('[data-page]').forEach(b => b.classList.toggle('active', b.dataset.page === id));
+  if(id==='home') renderHome();
+  if(id==='diary') renderDiary();
+  if(id==='progress') renderProgress();
+  if(id==='profile') fillProfile();
+  if(id==='health') fillHealth();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function esc(s){
+  return String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function fillProfile(){
+  let p = data.profile || {};
+  $('pAge').value = p.age || '';
+  $('pSex').value = p.sex || '';
+  $('pHeight').value = p.height || '';
+  $('pWeight').value = p.weight || '';
+  $('pCalGoal').value = p.calorieGoal || '';
+  $('pLevel').value = p.level || '1';
+
+  if(p.height && p.weight){
+    let bmi = (+p.weight / ((+p.height/100)**2)).toFixed(1);
+    $('bmiResult').style.display = 'block';
+    $('bmiResult').textContent = `شاخص توده بدنی (BMI): ${faNum(bmi)} (محاسبه صرفاً بر مبنای قد و وزن)`;
+  } else {
+    $('bmiResult').style.display = 'none';
+  }
+}
+
+function saveProfile(){
+  let p = data.profile || {};
+  p.age = $('pAge').value;
+  p.sex = $('pSex').value;
+  p.height = $('pHeight').value;
+  p.weight = $('pWeight').value;
+  p.calorieGoal = $('pCalGoal').value;
+  p.level = $('pLevel').value;
+
+  data.profile = p;
+  save();
+  fillProfile();
+  renderHome();
+  toast('پروفایل به‌روزرسانی شد');
+}
+
+function fillHealth(){
+  let h = data.health || {};
+  $('healthConditions').value = h.conditions || '';
+  $('healthMeds').value = h.meds || '';
+  $('healthAvoid').value = h.avoid || '';
+  $('healthNotes').value = h.notes || '';
+  $('healthSummary').textContent = (h.conditions || h.avoid) ? 'اطلاعات سلامت در مرورگر محفوظ است.' : 'موردی ثبت نشده است.';
+}
+
+function saveHealth(){
+  data.health = {
+    conditions: $('healthConditions').value,
+    meds: $('healthMeds').value,
+    avoid: $('healthAvoid').value,
+    notes: $('healthNotes').value
+  };
+  save();
+  fillHealth();
+  toast('اطلاعات سلامت با موفقیت ذخیره شد');
+}
+
+function diaryFor(day){
+  return data.diary[day] || [];
+}
+
+function renderHome(){
+  let e = diaryFor(todayISO()),
+      sum = k => e.reduce((a,x) => a + (Number(x[k])||0), 0),
+      p = data.profile || {};
+
+  $('hCal').textContent = faNum(Math.round(sum('cal')));
+  $('hPro').textContent = faNum(sum('protein').toFixed(1));
+  $('hCarb').textContent = faNum(sum('carbs').toFixed(1));
+  $('hFat').textContent = faNum(sum('fat').toFixed(1));
+
+  let goal = Number(p.calorieGoal) || 0;
+  let cur = Math.round(sum('cal'));
+  $('homeBar').style.width = goal ? Math.min(100, (cur/goal)*100)+'%' : '0%';
+  $('homeGoal').textContent = goal ? `${faNum(cur)} / ${faNum(goal)} kcal` : 'هدف کالری ثبت نشده';
+  $('homeProfile').innerHTML = p.age ? `${faNum(p.age)} سال · قد: ${faNum(p.height||'—')} · وزن: ${faNum(p.weight||'—')} kg` : 'پروفایل تکمیل نشده';
+}
+
+function renderDiary(){
+  let day = $('diaryDay').value || todayISO();
+  let list = diaryFor(day);
+  $('diaryList').innerHTML = list.length ? list.map((x,i) => `
+    <div class="item">
+      <div>
+        <b>${esc(x.name)}</b>
+        <small>${faNum(x.grams)} گرم · ${faNum(x.cal)} kcal | پروتئین: ${faNum(x.protein)}g | کربوهیدرات: ${faNum(x.carbs)}g | چربی: ${faNum(x.fat)}g</small>
+      </div>
+      <button class="btn danger" onclick="removeFood('${day}',${i})">حذف</button>
+    </div>
+  `).join('') : '<div class="empty">برای این تاریخ هنوز وعده‌ای ثبت نشده است.</div>';
+}
+
+function removeFood(day, i){
+  data.diary[day].splice(i, 1);
+  save();
+  renderDiary();
+  renderHome();
+}
+
+let currentFoods = [];
+
+async function searchFoods(){
+  let q = $('foodSearch').value.trim();
+  if(!q){ toast('نام غذا را وارد کنید'); return; }
+  
+  $('foodSearchStatus').textContent = 'در حال جست‌وجو...';
+  $('foodResults').innerHTML = '';
+  currentFoods = [];
+
+  // ۱. اول جست‌وجوی محلی در دیتابیس داخلی (آفلاین)
+  let localHits = localFoodDB.filter(f => f.name.includes(q));
+  if(localHits.length > 0){
+    currentFoods = localHits.map(f => ({ ...f, source: 'پایگاه داخلی' }));
+  }
+
+  // ۲. تلاش برای ارتباط با سرور آنلاین (USDA API با تصحیح آدرس)
+  try {
+    let url = `https://api.nal.usda.gov/fdc/v1/foods/search?api_key=DEMO_KEY&query=${encodeURIComponent(q)}&pageSize=5`;
+    let res = await fetch(url);
+    if(res.ok){
+      let json = await res.json();
+      let usdaFoods = (json.foods || []).map(f => {
+        let ns = f.foodNutrients || [];
+        let v = id => { let x = ns.find(n => n.nutrientId === id); return x ? Number(x.value) : 0; };
+        return {
+          name: f.description,
+          cal: v(1008),
+          protein: v(1003),
+          carbs: v(1005),
+          fat: v(1004),
+          source: 'USDA Online'
+        };
+      });
+      currentFoods = [...currentFoods, ...usdaFoods];
+    }
+  } catch(e) {
+    console.log('Online fetch failed; used local DB fallback.');
+  }
+
+  if(!currentFoods.length){
+    $('foodSearchStatus').textContent = 'غذایی با این نام یافت نشد. می‌توانید با نام ساده‌تری جست‌وجو کنید.';
+    return;
+  }
+
+  $('foodSearchStatus').textContent = `${faNum(currentFoods.length)} نتیجه آماده نمایش است:`;
+  $('foodResults').innerHTML = currentFoods.map((f, i) => `
+    <article class="food">
+      <b>${esc(f.name)}</b>
+      <small>منبع: ${esc(f.source)}</small>
+      <div class="macro">هر ۱۰۰ گرم: ${faNum(Math.round(f.cal))} کیلوکالری · پروتئین: ${faNum(f.protein)}g · چربی: ${faNum(f.fat)}g</div>
+      <button class="btn soft" style="margin-top:8px;width:100%" onclick="addFood(${i})">ثبت در وعده امروز</button>
+    </article>
+  `).join('');
+}
+
+function addFood(i){
+  let f = currentFoods[i];
+  let grams = Number($('foodGrams').value) || 100;
+  if(grams <= 0 || grams > 5000){ toast('وزن غذا نامعتبر است'); return; }
+
+  let factor = grams / 100;
+  let day = $('diaryDay').value || todayISO();
+  if(!data.diary[day]) data.diary[day] = [];
+
+  data.diary[day].push({
+    name: f.name,
+    grams: grams,
+    cal: +(f.cal * factor).toFixed(1),
+    protein: +(f.protei
