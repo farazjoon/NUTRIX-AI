@@ -3,41 +3,128 @@
 <head>  
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">  
-<meta name="theme-color" content="#17251f">  
 <title>NUTRIX AI | دستیار تغذیه و سلامت</title>  
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">  
 <style>  
-:root{--bg:#f6f5ef;--paper:#fffefa;--ink:#202a25;--muted:#758078;--line:#e6e8df;--green:#287b5b;--green2:#b8dfc7;--lime:#e4ef9c;--orange:#f2a66f;--purple:#8e7ac5;--pink:#e6a3a8;--shadow:0 16px 45px #263b2b12}  
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}header{padding:18px max(18px,calc((100% - 1180px)/2));background:#182b23;color:white;display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:5;box-shadow:0 5px 25px #14271e22}.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#b8dfc7,#e4ef9c);display:grid;place-items:center;color:#173b2a;font-size:23px;font-weight:900}.brand b{font-size:20px;letter-spacing:.5px}.brand b span{color:#c8e6a8}.brand small{display:block;color:#b9c9bd;font-size:10px}.top-right{display:flex;align-items:center;gap:9px}.date-chip{font-size:11px;color:#d9e8dd;border:1px solid #ffffff2a;border-radius:30px;padding:8px 12px}.avatar{border:0;border-radius:50%;width:39px;height:39px;background:#d8e9c2;color:#23412e;font-weight:900}  
-.shell{max-width:1180px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:20px}.sidebar{background:var(--paper);border:1px solid var(--line);border-radius:23px;padding:13px;height:max-content;position:sticky;top:92px;box-shadow:var(--shadow)}.nav-label{font-size:10px;color:#9aa39b;padding:12px 12px 6px}.nav-btn{width:100%;border:0;background:transparent;color:#5d6b61;text-align:right;padding:12px;border-radius:13px;display:flex;align-items:center;gap:11px;font-size:12px;margin:3px 0}.nav-btn .ico{width:29px;height:29px;border-radius:10px;display:grid;place-items:center;background:#f1f3eb;font-size:15px}.nav-btn.active{background:#eaf3e9;color:#1c6245;font-weight:800}.nav-btn.active .ico{background:#d4e9d4}.side-note{margin:14px 5px 4px;padding:13px;background:#f7f5e9;border-radius:15px;font-size:10px;color:#72765e;line-height:1.9}  
-main{min-width:0}.page{display:none;animation:fade .25s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}.welcome{padding:27px;border-radius:25px;background:linear-gradient(115deg,#244c39,#3e7957 60%,#91ad68);color:white;position:relative;overflow:hidden;box-shadow:var(--shadow)}.welcome:after{content:"✳";position:absolute;left:25px;top:-35px;font-size:180px;color:#ffffff12}.welcome h1{font-size:25px;margin:0 0 7px}.welcome p{font-size:12px;color:#e1eee1;margin:0;line-height:1.9}.welcome-row{display:flex;align-items:center;justify-content:space-between;gap:15px;position:relative;z-index:1}.welcome-mark{font-size:52px;opacity:.9}.btn{border:0;border-radius:12px;padding:10px 15px;background:var(--green);color:white;font-weight:700;font-size:12px;transition:0.2s}.btn:hover{filter:brightness(1.05)}.btn.light{background:#fff;color:#24563c}.btn.soft{background:#edf4e9;color:#285d42}.btn.warn{background:#fff0e6;color:#98542d}.btn.danger{background:#fbe9e9;color:#a33f48}.btn.line{background:white;border:1px solid var(--line);color:#44554a}.btn:disabled{opacity:.5;cursor:not-allowed}  
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:16px}.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);min-width:0}.span-8{grid-column:span 8}.span-4{grid-column:span 4}.span-6{grid-column:span 6}.span-12{grid-column:span 12}.heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.heading h2{font-size:15px;margin:0}.hint{font-size:11px;color:var(--muted);line-height:1.9;margin:5px 0 12px}.tag{border-radius:30px;background:#eef4e8;color:#43714e;padding:6px 10px;font-size:10px;white-space:nowrap}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.metric{border-radius:15px;padding:13px;background:#f4f6ee}.metric:nth-child(2){background:#fdf1e6}.metric:nth-child(3){background:#f0edf8}.metric:nth-child(4){background:#eaf4f1}.metric strong{display:block;font-size:23px;direction:ltr;text-align:right}.metric span{font-size:10px;color:#6d786e}.bar{height:8px;background:#e8ece4;border-radius:20px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4c9a6b,#c3d985);border-radius:20px;transition:width .5s}.field{display:flex;flex-direction:column;gap:6px;min-width:0;margin:9px 0}.field label{font-size:11px;color:#657168}input,select,textarea{width:100%;border:1px solid #dfe5dc;border-radius:11px;padding:10px 12px;background:white;color:#24342a;outline:none;font-size:12px}input:focus,select:focus,textarea:focus{border-color:#6fa781;box-shadow:0 0 0 3px #8fbe941c}textarea{min-height:80px;resize:vertical}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.row>*{flex:1}.list{display:grid;gap:9px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fff}.item b{font-size:12px}.item small{display:block;font-size:10px;color:var(--muted);margin-top:4px;line-height:1.7}.empty{padding:23px;border:1px dashed #d9e1d7;border-radius:14px;text-align:center;color:#8a958c;font-size:11px;line-height:2}.notice{padding:12px 14px;border-radius:13px;background:#fff5e9;color:#885a33;font-size:10px;line-height:1.9;border:1px solid #f4e3cf;margin-top:12px}.notice.green{background:#eef6eb;color:#476b4b;border-color:#e0ebdc}.notice.red{background:#fff0ef;color:#914a4b;border-color:#f1d8d6}.food-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.food{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fafbf9}.food b{font-size:12px}.food small{display:block;color:var(--muted);font-size:10px;margin:5px 0}.food .macro{font-size:10px;color:#526357;line-height:1.9}.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.chart{display:flex;align-items:end;gap:8px;height:130px;padding:10px 5px 0;border-bottom:1px solid var(--line)}.chart-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:5px}.chart-col i{display:block;width:70%;max-width:32px;background:linear-gradient(#9fc78b,#397b5a);border-radius:8px 8px 2px 2px;min-height:3px}.chart-col small{font-size:9px;color:#78837a}.mobile-nav{display:none}  
-footer{text-align:center;color:#9aa49a;font-size:10px;padding:25px}  
-.onboard{position:fixed;inset:0;background:linear-gradient(145deg,#172e24,#294d38 55%,#7d9860);z-index:30;display:none;align-items:center;justify-content:center;padding:18px;color:white}.onboard.show{display:flex}.wizard{width:min(560px,100%);background:#fffefa;color:#24342a;border-radius:26px;padding:25px;box-shadow:0 25px 80px #0004}.wizard-top{display:flex;justify-content:space-between;align-items:center;color:#718077;font-size:11px}.wizard h2{font-size:22px;margin:20px 0 7px}.wizard p{font-size:12px;color:#718077;line-height:1.9;margin:0 0 15px}.wizard-progress{height:6px;background:#e8ece4;border-radius:20px;margin-top:14px;overflow:hidden}.wizard-progress i{display:block;height:100%;background:#4b9468;width:0;transition:width .3s}.wizard-actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.wizard-actions button{min-width:100px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#20392b;color:white;padding:11px 17px;border-radius:30px;opacity:0;transition:.25s;z-index:50;font-size:11px;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}  
-@media(max-width:850px){.shell{grid-template-columns:1fr;margin:14px auto}.sidebar{display:none}.mobile-nav{display:flex;position:fixed;z-index:10;bottom:10px;left:10px;right:10px;background:#1b3025;color:white;border-radius:18px;padding:7px;justify-content:space-around;box-shadow:0 10px 35px #0003}.mobile-nav button{background:transparent;border:0;color:#d9e5d9;font-size:9px;display:grid;gap:3px;justify-items:center;padding:5px}.mobile-nav button.active{color:#d8eca8}.mobile-nav span{font-size:17px}footer{padding-bottom:85px}}  
-@media(max-width:600px){header{padding:12px 15px}.brand b{font-size:17px}.date-chip{display:none}.shell{padding:0 11px}.welcome{padding:20px}.welcome h1{font-size:20px}.welcome-mark{font-size:37px}.span-8,.span-4,.span-6{grid-column:span 12}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.food-results{grid-template-columns:1fr}.profile-grid{grid-template-columns:1fr}.card{padding:15px}.wizard{padding:20px}.wizard h2{font-size:19px}}  
+:root{--bg:#f6f5ef;--paper:#fffefa;--ink:#202a25;--muted:#758078;--line:#e6e8df;--green:#287b5b;--shadow:0 16px 45px #263b2b12}  
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{padding:18px max(18px,calc((100% - 1180px)/2));background:#182b23;color:white;display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:50;box-shadow:0 5px 25px #14271e22}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#b8dfc7,#e4ef9c);display:grid;place-items:center;color:#173b2a;font-size:23px;font-weight:900}
+.brand b{font-size:20px}
+.brand b span{color:#c8e6a8}
+.brand small{display:block;color:#b9c9bd;font-size:10px}
+.top-right{display:flex;align-items:center;gap:9px}
+.date-chip{font-size:11px;color:#d9e8dd;border:1px solid #ffffff2a;border-radius:30px;padding:8px 12px}
+.avatar{border:0;border-radius:50%;width:39px;height:39px;background:#d8e9c2;color:#23412e;font-weight:900}  
+.shell{max-width:1180px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:20px}
+.sidebar{background:var(--paper);border:1px solid var(--line);border-radius:23px;padding:13px;height:max-content;position:sticky;top:92px;box-shadow:var(--shadow)}
+.nav-label{font-size:10px;color:#9aa39b;padding:12px 12px 6px}
+.nav-btn{width:100%;border:0;background:transparent;color:#5d6b61;text-align:right;padding:12px;border-radius:13px;display:flex;align-items:center;gap:11px;font-size:12px;margin:3px 0;transition:0.2s}
+.nav-btn .ico{width:29px;height:29px;border-radius:10px;display:grid;place-items:center;background:#f1f3eb;font-size:15px}
+.nav-btn.active{background:#eaf3e9;color:#1c6245;font-weight:800}
+.nav-btn.active .ico{background:#d4e9d4}
+.side-note{margin:14px 5px 4px;padding:13px;background:#f7f5e9;border-radius:15px;font-size:10px;color:#72765e;line-height:1.9}  
+main{min-width:0}
+.page{display:none;animation:fade .2s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.welcome{padding:27px;border-radius:25px;background:linear-gradient(115deg,#244c39,#3e7957 60%,#91ad68);color:white;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.welcome h1{font-size:23px;margin:0 0 7px}
+.welcome p{font-size:12px;color:#e1eee1;margin:0;line-height:1.9}
+.welcome-row{display:flex;align-items:center;justify-content:space-between;gap:15px;position:relative;z-index:2}
+.welcome-mark{font-size:50px;opacity:.9}
+.btn{border:0;border-radius:12px;padding:10px 15px;background:var(--green);color:white;font-weight:700;font-size:12px;transition:0.2s}
+.btn:hover{filter:brightness(1.08)}
+.btn.light{background:#fff;color:#24563c}
+.btn.soft{background:#edf4e9;color:#285d42}
+.btn.danger{background:#fbe9e9;color:#a33f48}
+.btn.line{background:white;border:1px solid var(--line);color:#44554a}  
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.span-8{grid-column:span 8}
+.span-4{grid-column:span 4}
+.span-6{grid-column:span 6}
+.span-12{grid-column:span 12}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.heading h2{font-size:15px;margin:0}
+.hint{font-size:11px;color:var(--muted);line-height:1.9;margin:5px 0 12px}
+.tag{border-radius:30px;background:#eef4e8;color:#43714e;padding:6px 10px;font-size:10px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.metric{border-radius:15px;padding:13px;background:#f4f6ee}
+.metric:nth-child(2){background:#fdf1e6}
+.metric:nth-child(3){background:#f0edf8}
+.metric:nth-child(4){background:#eaf4f1}
+.metric strong{display:block;font-size:22px;direction:ltr;text-align:right}
+.metric span{font-size:10px;color:#6d786e}
+.bar{height:8px;background:#e8ece4;border-radius:20px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4c9a6b,#c3d985);border-radius:20px;transition:width .5s}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0;margin:9px 0}
+.field label{font-size:11px;color:#657168}
+input,select,textarea{width:100%;border:1px solid #dfe5dc;border-radius:11px;padding:10px 12px;background:white;color:#24342a;outline:none;font-size:12px}
+input:focus,select:focus,textarea:focus{border-color:#6fa781;box-shadow:0 0 0 3px #8fbe941c}
+textarea{min-height:80px;resize:vertical}
+.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.row>*{flex:1}
+.list{display:grid;gap:9px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fff}
+.item b{font-size:12px}
+.item small{display:block;font-size:10px;color:var(--muted);margin-top:4px}
+.empty{padding:23px;border:1px dashed #d9e1d7;border-radius:14px;text-align:center;color:#8a958c;font-size:11px}
+.notice{padding:12px 14px;border-radius:13px;background:#fff5e9;color:#885a33;font-size:11px;line-height:1.9;border:1px solid #f4e3cf;margin-top:12px}
+.notice.green{background:#eef6eb;color:#476b4b;border-color:#e0ebdc}
+.food-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.food{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fafbf9}
+.food b{font-size:12px}
+.food small{display:block;color:var(--muted);font-size:10px;margin:5px 0}
+.food .macro{font-size:10px;color:#526357;line-height:1.9}
+.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chart{display:flex;align-items:end;gap:8px;height:130px;padding:10px 5px 0;border-bottom:1px solid var(--line)}
+.chart-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:5px}
+.chart-col i{display:block;width:70%;max-width:32px;background:linear-gradient(#9fc78b,#397b5a);border-radius:8px 8px 2px 2px;min-height:3px}
+.chart-col small{font-size:9px;color:#78837a}
+.mobile-nav{display:none}  
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#20392b;color:white;padding:11px 17px;border-radius:30px;opacity:0;transition:.25s;z-index:999;font-size:11px;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}  
+@media(max-width:850px){
+  .shell{grid-template-columns:1fr;margin:14px auto}
+  .sidebar{display:none}
+  .mobile-nav{display:flex;position:fixed;z-index:90;bottom:10px;left:10px;right:10px;background:#1b3025;color:white;border-radius:18px;padding:7px;justify-content:space-around;box-shadow:0 10px 35px #0003}
+  .mobile-nav button{background:transparent;border:0;color:#d9e5d9;font-size:9px;display:grid;gap:3px;justify-items:center;padding:5px}
+  .mobile-nav button.active{color:#d8eca8}
+  .mobile-nav span{font-size:17px}
+  body{padding-bottom:75px}
+}
+@media(max-width:600px){
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .span-8,.span-4,.span-6{grid-column:span 12}
+  .food-results,.profile-grid{grid-template-columns:1fr}
+}
 </style>
 </head>  
 <body>  
 <header>
   <div class="brand"><div class="logo">✳</div><div><b>NUTRIX <span>AI</span></b><small>دستیار تغذیه و سلامت</small></div></div>
-  <div class="top-right"><div class="date-chip" id="todayDate"></div><button class="avatar" onclick="go('profile')" aria-label="پروفایل">ن</button></div>
+  <div class="top-right"><div class="date-chip" id="todayDate"></div><button class="avatar" onclick="go('profile')">ن</button></div>
 </header>  
 
 <div class="shell">  
 <aside class="sidebar">
   <div class="nav-label">فضای کاری</div>  
   <button class="nav-btn active" data-page="home" onclick="go('home')"><span class="ico">⌂</span> خانه</button>  
-  <button class="nav-btn" data-page="diary" onclick="go('diary')"><span class="ico">🥗</span> ثبت غذا و بانک غذایی</button>  
-  <button class="nav-btn" data-page="planner" onclick="go('planner')"><span class="ico">🗓</span> برنامه غذایی</button>  
+  <button class="nav-btn" data-page="diary" onclick="go('diary')"><span class="ico">🥗</span> ثبت غذا</button>  
+  <button class="nav-btn" data-page="planner" onclick="go('planner')"><span class="ico">🗓</span> برنامه پیشنهادی</button>  
   <button class="nav-btn" data-page="kitchen" onclick="go('kitchen')"><span class="ico">🍳</span> آشپز هوشمند</button>  
   <button class="nav-btn" data-page="health" onclick="go('health')"><span class="ico">♡</span> سلامت من</button>  
-  <button class="nav-btn" data-page="progress" onclick="go('progress')"><span class="ico">📈</span> گزارش و پیشرفت</button>  
-  <div class="nav-label">حساب کاربری</div>
-  <button class="nav-btn" data-page="profile" onclick="go('profile')"><span class="ico">👤</span> پروفایل من</button>  
-  <div class="side-note">🌱 اطلاعات سلامت محرمانه‌اند. داده‌ها فقط در حافظه مرورگر ذخیره می‌شوند.</div>
+  <button class="nav-btn" data-page="progress" onclick="go('progress')"><span class="ico">📈</span> گزارش پیشرفت</button>  
+  <div class="nav-label">تنظیمات</div>
+  <button class="nav-btn" data-page="profile" onclick="go('profile')"><span class="ico">👤</span> پروفایل</button>  
+  <div class="side-note">🌱 کلیه اطلاعات در مرورگر شما ذخیره و نگهداری می‌شوند.</div>
 </aside>  
 
 <main>  
@@ -46,10 +133,10 @@ footer{text-align:center;color:#9aa49a;font-size:10px;padding:25px}
     <div class="welcome-row">
       <div>
         <h1>سلام، به NUTRIX خوش اومدی ✨</h1>
-        <p>یک نگاه سریع به روزت بنداز و قدم بعدی تغذیه‌ات رو آگاهانه انتخاب کن.</p>
+        <p>وضعیت روزانه‌ات را بررسی کن و قدم‌های تغذیه‌ای هوشمندانه‌ای بردار.</p>
         <div class="row" style="margin-top:15px">
-          <button class="btn light" onclick="go('diary')">＋ ثبت غذا</button>
-          <button class="btn" style="background:#ffffff20;border:1px solid #ffffff40" onclick="go('kitchen')">🍲 چی بپزم؟</button>
+          <button class="btn light" onclick="go('diary')">＋ ثبت وعده</button>
+          <button class="btn" style="background:#ffffff25;border:1px solid #ffffff40" onclick="go('kitchen')">🍲 چی بپزم؟</button>
         </div>
       </div>
       <div class="welcome-mark">🌿</div>
@@ -57,7 +144,7 @@ footer{text-align:center;color:#9aa49a;font-size:10px;padding:25px}
   </div>  
   <div class="grid">  
     <div class="card span-8">
-      <div class="heading"><h2>خلاصه امروز</h2><span class="tag" id="homeDate"></span></div>
+      <div class="heading"><h2>خلاصه مصرف امروز</h2><span class="tag" id="homeDate"></span></div>
       <div class="metrics">
         <div class="metric"><strong id="hCal">۰</strong><span>کالری (kcal)</span></div>
         <div class="metric"><strong id="hPro">۰</strong><span>پروتئین (گرم)</span></div>
@@ -66,123 +153,121 @@ footer{text-align:center;color:#9aa49a;font-size:10px;padding:25px}
       </div>
       <div class="row" style="margin-top:15px">
         <div>
-          <small style="font-size:10px;color:#738075">پیشرفت نسبت به هدف روزانه</small>
+          <small style="font-size:10px;color:#738075">درصد کالری تا هدف روزانه</small>
           <div class="bar"><i id="homeBar"></i></div>
         </div>
         <b id="homeGoal" style="font-size:11px"></b>
       </div>
     </div>  
     <div class="card span-4">
-      <div class="heading"><h2>پروفایل تو</h2><span class="tag">خلاصه</span></div>
-      <div id="homeProfile" class="hint">هنوز تکمیل نشده</div>
-      <button class="btn soft" onclick="go('profile')">مشاهده و ویرایش</button>
+      <div class="heading"><h2>پروفایل فردی</h2><span class="tag">خلاصه</span></div>
+      <div id="homeProfile" class="hint">در حال بارگذاری...</div>
+      <button class="btn soft" onclick="go('profile')">ویرایش مشخصات</button>
     </div>  
     <div class="card span-6">
-      <div class="heading"><h2>میان‌برها</h2></div>
+      <div class="heading"><h2>دسترسی سریع</h2></div>
       <div class="list">
-        <button class="item" onclick="go('diary')"><b>🥑 ثبت یک وعده غذایی</b><span>←</span></button>
-        <button class="item" onclick="go('planner')"><b>🗓 پیشنهاد برنامه روزانه</b><span>←</span></button>
-        <button class="item" onclick="go('health')"><b>💊 مدیریت اطلاعات سلامت</b><span>←</span></button>
+        <button class="item" onclick="go('diary')"><b>🥑 افزودن غذا به لیست امروز</b><span>←</span></button>
+        <button class="item" onclick="go('planner')"><b>🗓 دریافت الگوی رژیم روزانه</b><span>←</span></button>
+        <button class="item" onclick="go('health')"><b>💊 ثبت شرایط پزشکی و داروها</b><span>←</span></button>
       </div>
     </div>  
     <div class="card span-6">
-      <div class="heading"><h2>یادآوری سلامت</h2></div>
-      <p class="hint">کیفیت مواد غذایی، تعادل اسیدیته، خواب منظم و عدم استرس نقشی حیاتی در سلامت و عملکرد گوارش دارند.</p>
-      <div class="notice green">NUTRIX ابزار ثبت و آگاهی تغذیه‌ای است و جایگزین تشخیص پزشک و متخصص نیست.</div>
+      <div class="heading"><h2>توجه مهم</h2></div>
+      <p class="hint">پرهیز از غذاهای پرچرب و تند، و تنظیم زمان خواب نقش مستقیمی در پیشگیری از استرس گوارشی دارد.</p>
+      <div class="notice green">ابزارهای تحلیلی تنها برای مدیریت شخصی هستند و جایگزین درمان پزشکی نمی‌باشند.</div>
     </div>  
   </div>
 </section>  
 
 <section class="page" id="page-diary">
-  <div class="heading"><h2>🥗 ثبت غذا و بانک غذایی</h2><span class="tag">پشتیبانی آنلاین و آفلاین</span></div>
+  <div class="heading"><h2>🥗 ثبت غذا و دفتر کالری</h2><span class="tag">دیتابیس در دسترس</span></div>
   <div class="grid" style="margin-top:0">  
     <div class="card span-12">
-      <p class="hint">نام غذا را جست‌وجو کنید (مثلاً: سینه مرغ، عدس، تخم‌مرغ، برنج، نان سنگک).</p>
+      <p class="hint">غذای مورد نظر خود را جست‌وجو کنید (سنگک، عدس، سینه مرغ، برنج، تخم‌مرغ و...).</p>
       <div class="row">
-        <div class="field"><label>نام غذا</label><input id="foodSearch" placeholder="مثلاً برنج کته، عدس پخته، تخم مرغ"></div>
-        <div class="field" style="max-width:150px"><label>مقدار (گرم)</label><input id="foodGrams" type="number" min="1" value="100"></div>
+        <div class="field"><label>نام غذا</label><input id="foodSearch" placeholder="مثلاً: برنج کته یا سینه مرغ"></div>
+        <div class="field" style="max-width:150px"><label>وزن (گرم)</label><input id="foodGrams" type="number" min="1" value="100"></div>
         <button class="btn" style="align-self:end" onclick="searchFoods()">جست‌وجو</button>
       </div>
       <div id="foodSearchStatus" class="hint"></div>
       <div id="foodResults" class="food-results"></div>
     </div>  
     <div class="card span-12">
-      <div class="heading"><h2>دفتر غذایی روزانه</h2><input id="diaryDay" type="date" style="max-width:170px" onchange="renderDiary()"></div>
+      <div class="heading"><h2>لیست مصرف روز</h2><input id="diaryDay" type="date" style="max-width:170px" onchange="renderDiary()"></div>
       <div id="diaryList" class="list"></div>
     </div>
   </div>
 </section>
 
 <section class="page" id="page-planner">
-  <div class="heading"><h2>🗓 برنامه غذایی پیشنهادی</h2><span class="tag">الگوی استاندارد</span></div>
+  <div class="heading"><h2>🗓 برنامه پیشنهادی روزانه</h2></div>
   <div class="card">
     <div class="row">
-      <div class="field"><label>هدف کلی</label><select id="planGoal"><option>تغذیه متعادل و منظم</option><option>پشتیبانی از فعالیت ورزشی</option><option>تنوع بیشتر در وعده‌ها</option><option>غذاهای اقتصادی و ساده</option></select></div>
-      <div class="field"><label>بودجه غذایی</label><select id="planBudget"><option>اقتصادی</option><option>متوسط</option><option>آزادتر</option></select></div>
+      <div class="field"><label>هدف کلی</label><select id="planGoal"><option>تغذیه متعادل و سلامت</option><option>پشتیبانی از فعالیت بدنی</option><option>کاهش وزن ملایم</option></select></div>
+      <div class="field"><label>سطح بودجه</label><select id="planBudget"><option>اقتصادی و ساده</option><option>متوسط</option></select></div>
     </div>
-    <button class="btn" onclick="makePlan()">ساخت الگوی روزانه</button>
+    <button class="btn" onclick="makePlan()">تولید پیشنهاد غذایی</button>
     <div id="planOutput" style="margin-top:15px"></div>
   </div>
 </section>
 
 <section class="page" id="page-kitchen">
-  <div class="heading"><h2>🍳 آشپز هوشمند</h2><span class="tag">پیشنهاد بر اساس مواد موجود</span></div>
+  <div class="heading"><h2>🍳 آشپز هوشمند</h2><span class="tag">بر پایه مواد اولیه</span></div>
   <div class="card">
-    <div class="field"><label>مواد موجود را وارد کنید (با کاما جدا کنید)</label><textarea id="ingredients" placeholder="مثلاً: مرغ، عدس، هویج، ماست، تخم مرغ"></textarea></div>
-    <button class="btn" onclick="suggestMeals()">پیشنهاد غذا</button>
+    <div class="field"><label>مواد موجود را بنویسید (با کاما جدا کنید)</label><textarea id="ingredients" placeholder="مثلاً: عدس، پیاز، تخم مرغ، سیب زمینی"></textarea></div>
+    <button class="btn" onclick="suggestMeals()">پیشنهاد دستور پخت</button>
     <div id="mealOutput" style="margin-top:15px"></div>
   </div>
 </section>
 
 <section class="page" id="page-health">
-  <div class="heading"><h2>♡ سلامت من</h2><span class="tag">پرونده پزشکی شخصی</span></div>
+  <div class="heading"><h2>♡ پرونده سلامت من</h2></div>
   <div class="card">
     <div class="profile-grid">
-      <div class="field"><label>بیماری‌ها یا شرایط پزشکی</label><textarea id="healthConditions" placeholder="مثلاً رفلاکس معده، کم‌خونی و..."></textarea></div>
-      <div class="field"><label>داروها و مکمل‌های مصرفی</label><textarea id="healthMeds" placeholder="نام داروها و دوز مصرفی"></textarea></div>
-      <div class="field"><label>پرهیزهای غذایی تجویزشده</label><textarea id="healthAvoid" placeholder="غذاهای اسیدی، سرخ‌کردنی، گوجه‌فرنگی و..."></textarea></div>
-      <div class="field"><label>حساسیت‌ها یا یادداشت ویژه</label><textarea id="healthNotes" placeholder="سایر نکات"></textarea></div>
+      <div class="field"><label>شرایط یا بیماری‌های فعلی</label><textarea id="healthConditions" placeholder="مثلاً حساسیت، رفلاکس معده و..."></textarea></div>
+      <div class="field"><label>داروها و مکمل‌ها</label><textarea id="healthMeds" placeholder="نام داروها یا ویتامین‌ها"></textarea></div>
+      <div class="field"><label>پرهیزهای غذایی (محدودیت‌ها)</label><textarea id="healthAvoid" placeholder="موادی که نباید مصرف شوند"></textarea></div>
+      <div class="field"><label>سایر نکات مهم</label><textarea id="healthNotes"></textarea></div>
     </div>
-    <button class="btn" onclick="saveHealth()">ذخیره اطلاعات سلامت</button>
-    <div id="healthSummary" class="hint"></div>
+    <button class="btn" onclick="saveHealth()">ذخیره پرونده سلامت</button>
   </div>
 </section>
 
 <section class="page" id="page-progress">
-  <div class="heading"><h2>📈 گزارش و پیشرفت</h2><span class="tag">روند وزنی و کالری</span></div>
+  <div class="heading"><h2>📈 گزارش و نمودار روند</h2></div>
   <div class="grid" style="margin-top:0">
     <div class="card span-6">
-      <div class="heading"><h2>ثبت وزن</h2></div>
+      <div class="heading"><h2>ثبت وزن جدید</h2></div>
       <div class="row">
-        <div class="field"><label>وزن (کیلوگرم)</label><input id="weightLog" type="number" min="10" max="400" step=".1" placeholder="مثلاً ۶۵"></div>
-        <button class="btn" style="align-self:end" onclick="addWeight()">ثبت وزن</button>
+        <div class="field"><label>وزن (کیلوگرم)</label><input id="weightLog" type="number" step="0.1" placeholder="مثلاً 68"></div>
+        <button class="btn" style="align-self:end" onclick="addWeight()">ثبت</button>
       </div>
       <div id="weightHistory" class="list" style="margin-top:12px"></div>
     </div>
     <div class="card span-6">
-      <div class="heading"><h2>کالری دریافتی ۷ روز اخیر</h2></div>
+      <div class="heading"><h2>دریافت کالری در ۷ روز گذشته</h2></div>
       <div id="calorieChart" class="chart"></div>
     </div>
     <div class="card span-12">
-      <button class="btn line" onclick="exportData()">خروجی فایل پشتیبان (JSON)</button> 
-      <button class="btn line" onclick="window.print()">چاپ کارنامه سلامت</button>
+      <button class="btn line" onclick="exportData()">دریافت فایل پشتیبان (JSON)</button> 
+      <button class="btn line" onclick="window.print()">چاپ کارنامه</button>
     </div>
   </div>
 </section>
 
 <section class="page" id="page-profile">
-  <div class="heading"><h2>👤 پروفایل کاربری</h2><span class="tag">تنظیمات بدنی</span></div>
+  <div class="heading"><h2>👤 تنظیمات پروفایل کاربری</h2></div>
   <div class="card">
     <div class="profile-grid">
-      <div class="field"><label>سن</label><input id="pAge" type="number" min="1" max="110"></div>
-      <div class="field"><label>جنسیت</label><select id="pSex"><option value="">انتخاب نشده</option><option value="female">زن</option><option value="male">مرد</option></select></div>
-      <div class="field"><label>قد (سانتی‌متر)</label><input id="pHeight" type="number" min="50" max="250"></div>
-      <div class="field"><label>وزن (کیلوگرم)</label><input id="pWeight" type="number" min="10" max="400" step=".1"></div>
-      <div class="field"><label>هدف دریافت کالری روزانه</label><input id="pCalGoal" type="number" placeholder="مثلاً ۲۰۰۰"></div>
-      <div class="field"><label>سطح فعالیت روزانه</label><select id="pLevel"><option value="1">سبک (کار اداری و کم‌تحرک)</option><option value="2">متوسط (ورزش ۱ تا ۳ جلسه)</option><option value="3">فعال (ورزش مداوم)</option></select></div>
+      <div class="field"><label>سن (سال)</label><input id="pAge" type="number"></div>
+      <div class="field"><label>جنسیت</label><select id="pSex"><option value="">مشخص نشده</option><option value="female">زن</option><option value="male">مرد</option></select></div>
+      <div class="field"><label>قد (سانتی‌متر)</label><input id="pHeight" type="number"></div>
+      <div class="field"><label>وزن فعلی (کیلوگرم)</label><input id="pWeight" type="number" step="0.1"></div>
+      <div class="field"><label>هدف کالری در روز</label><input id="pCalGoal" type="number" placeholder="مثلاً ۲۰۰۰"></div>
     </div>
-    <button class="btn" onclick="saveProfile()">ذخیره مشخصات</button>
-    <div id="bmiResult" class="notice green" style="display:none"></div>
+    <button class="btn" onclick="saveProfile()">ذخیره پروفایل</button>
+    <div id="bmiResult" class="notice green" style="display:none;margin-top:12px"></div>
   </div>
 </section>
 </main>
@@ -200,21 +285,21 @@ footer{text-align:center;color:#9aa49a;font-size:10px;padding:25px}
 
 <script>  
 const $ = id => document.getElementById(id);
-const KEY = 'nutrix_ai_full_v2';  
+const KEY = 'nutrix_app_storage';  
 
-// دیتابیس بومی آفلاین برای در دسترس بودن همیشگی
 const localFoodDB = [
   { name: 'نان سنگک', cal: 260, protein: 9, carbs: 52, fat: 1.5 },
+  { name: 'نان بربری', cal: 265, protein: 8.5, carbs: 54, fat: 1.2 },
   { name: 'نان لواش', cal: 280, protein: 8, carbs: 58, fat: 1.2 },
-  { name: 'برنج سفید پخته (کته)', cal: 130, protein: 2.7, carbs: 28, fat: 0.3 },
-  { name: 'سینه مرغ پخته', cal: 165, protein: 31, carbs: 0, fat: 3.6 },
+  { name: 'برنج کته ساده', cal: 130, protein: 2.7, carbs: 28, fat: 0.3 },
+  { name: 'سینه مرغ آب‌پز/گریل', cal: 165, protein: 31, carbs: 0, fat: 3.6 },
   { name: 'تخم‌مرغ آب‌پز', cal: 155, protein: 12.6, carbs: 1.1, fat: 10.6 },
   { name: 'عدس پخته', cal: 116, protein: 9, carbs: 20, fat: 0.4 },
   { name: 'ماست کم‌چرب', cal: 63, protein: 5.3, carbs: 7, fat: 1.5 },
   { name: 'سیب‌زمینی آب‌پز', cal: 87, protein: 1.9, carbs: 20, fat: 0.1 },
   { name: 'موز', cal: 89, protein: 1.1, carbs: 23, fat: 0.3 },
-  { name: 'سیب', cal: 52, protein: 0.3, carbs: 14, fat: 0.2 },
-  { name: 'پنیر صبحانه', cal: 240, protein: 14, carbs: 2, fat: 20 },
+  { name: 'سیب درختی', cal: 52, protein: 0.3, carbs: 14, fat: 0.2 },
+  { name: 'پنیر کم‌چرب', cal: 240, protein: 14, carbs: 2, fat: 20 },
   { name: 'گردو', cal: 654, protein: 15, carbs: 14, fat: 65 }
 ];
 
@@ -233,7 +318,7 @@ function save(){
     localStorage.setItem(KEY, JSON.stringify(data));
     return true;
   }catch{
-    toast('خطا در ذخیره‌سازی حافظه مرورگر');
+    toast('حافظه مرورگر پر شده است');
     return false;
   }
 }
@@ -241,7 +326,7 @@ function save(){
 function toast(t){
   $('toast').textContent = t;
   $('toast').classList.add('show');
-  setTimeout(() => $('toast').classList.remove('show'), 2500);
+  setTimeout(() => $('toast').classList.remove('show'), 2300);
 }
 
 function faNum(n){
@@ -269,8 +354,13 @@ $('diaryDay').value = todayISO();
 
 function go(id){
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  $('page-'+id).classList.add('active');
-  document.querySelectorAll('[data-page]').forEach(b => b.classList.toggle('active', b.dataset.page === id));
+  let target = $('page-' + id);
+  if(target) target.classList.add('active');
+  
+  document.querySelectorAll('[data-page]').forEach(b => {
+    b.classList.toggle('active', b.dataset.page === id);
+  });
+
   if(id==='home') renderHome();
   if(id==='diary') renderDiary();
   if(id==='progress') renderProgress();
@@ -290,12 +380,11 @@ function fillProfile(){
   $('pHeight').value = p.height || '';
   $('pWeight').value = p.weight || '';
   $('pCalGoal').value = p.calorieGoal || '';
-  $('pLevel').value = p.level || '1';
 
   if(p.height && p.weight){
     let bmi = (+p.weight / ((+p.height/100)**2)).toFixed(1);
     $('bmiResult').style.display = 'block';
-    $('bmiResult').textContent = `شاخص توده بدنی (BMI): ${faNum(bmi)} (محاسبه صرفاً بر مبنای قد و وزن)`;
+    $('bmiResult').textContent = `شاخص توده بدنی (BMI): ${faNum(bmi)}`;
   } else {
     $('bmiResult').style.display = 'none';
   }
@@ -308,13 +397,12 @@ function saveProfile(){
   p.height = $('pHeight').value;
   p.weight = $('pWeight').value;
   p.calorieGoal = $('pCalGoal').value;
-  p.level = $('pLevel').value;
 
   data.profile = p;
   save();
   fillProfile();
   renderHome();
-  toast('پروفایل به‌روزرسانی شد');
+  toast('مشخصات ذخیره شد');
 }
 
 function fillHealth(){
@@ -323,7 +411,6 @@ function fillHealth(){
   $('healthMeds').value = h.meds || '';
   $('healthAvoid').value = h.avoid || '';
   $('healthNotes').value = h.notes || '';
-  $('healthSummary').textContent = (h.conditions || h.avoid) ? 'اطلاعات سلامت در مرورگر محفوظ است.' : 'موردی ثبت نشده است.';
 }
 
 function saveHealth(){
@@ -334,8 +421,7 @@ function saveHealth(){
     notes: $('healthNotes').value
   };
   save();
-  fillHealth();
-  toast('اطلاعات سلامت با موفقیت ذخیره شد');
+  toast('پرونده سلامت به‌روزرسانی شد');
 }
 
 function diaryFor(day){
@@ -355,8 +441,8 @@ function renderHome(){
   let goal = Number(p.calorieGoal) || 0;
   let cur = Math.round(sum('cal'));
   $('homeBar').style.width = goal ? Math.min(100, (cur/goal)*100)+'%' : '0%';
-  $('homeGoal').textContent = goal ? `${faNum(cur)} / ${faNum(goal)} kcal` : 'هدف کالری ثبت نشده';
-  $('homeProfile').innerHTML = p.age ? `${faNum(p.age)} سال · قد: ${faNum(p.height||'—')} · وزن: ${faNum(p.weight||'—')} kg` : 'پروفایل تکمیل نشده';
+  $('homeGoal').textContent = goal ? `${faNum(cur)} / ${faNum(goal)} kcal` : 'هدف تعیین نشده';
+  $('homeProfile').innerHTML = p.age ? `${faNum(p.age)} سال · قد: ${faNum(p.height||'—')} · وزن: ${faNum(p.weight||'—')} کیلو` : 'پروفایل تکمیل نشده';
 }
 
 function renderDiary(){
@@ -366,11 +452,11 @@ function renderDiary(){
     <div class="item">
       <div>
         <b>${esc(x.name)}</b>
-        <small>${faNum(x.grams)} گرم · ${faNum(x.cal)} kcal | پروتئین: ${faNum(x.protein)}g | کربوهیدرات: ${faNum(x.carbs)}g | چربی: ${faNum(x.fat)}g</small>
+        <small>${faNum(x.grams)} گرم · ${faNum(x.cal)} kcal | پروتئین: ${faNum(x.protein)}g | کربوهیدرات: ${faNum(x.carbs)}g</small>
       </div>
       <button class="btn danger" onclick="removeFood('${day}',${i})">حذف</button>
     </div>
-  `).join('') : '<div class="empty">برای این تاریخ هنوز وعده‌ای ثبت نشده است.</div>';
+  `).join('') : '<div class="empty">هنوز غذایی برای این تاریخ ثبت نشده است.</div>';
 }
 
 function removeFood(day, i){
@@ -382,56 +468,26 @@ function removeFood(day, i){
 
 let currentFoods = [];
 
-async function searchFoods(){
+function searchFoods(){
   let q = $('foodSearch').value.trim();
-  if(!q){ toast('نام غذا را وارد کنید'); return; }
+  if(!q){ toast('نام غذا را بنویسید'); return; }
   
   $('foodSearchStatus').textContent = 'در حال جست‌وجو...';
   $('foodResults').innerHTML = '';
-  currentFoods = [];
-
-  // ۱. اول جست‌وجوی محلی در دیتابیس داخلی (آفلاین)
-  let localHits = localFoodDB.filter(f => f.name.includes(q));
-  if(localHits.length > 0){
-    currentFoods = localHits.map(f => ({ ...f, source: 'پایگاه داخلی' }));
-  }
-
-  // ۲. تلاش برای ارتباط با سرور آنلاین (USDA API با تصحیح آدرس)
-  try {
-    let url = `https://api.nal.usda.gov/fdc/v1/foods/search?api_key=DEMO_KEY&query=${encodeURIComponent(q)}&pageSize=5`;
-    let res = await fetch(url);
-    if(res.ok){
-      let json = await res.json();
-      let usdaFoods = (json.foods || []).map(f => {
-        let ns = f.foodNutrients || [];
-        let v = id => { let x = ns.find(n => n.nutrientId === id); return x ? Number(x.value) : 0; };
-        return {
-          name: f.description,
-          cal: v(1008),
-          protein: v(1003),
-          carbs: v(1005),
-          fat: v(1004),
-          source: 'USDA Online'
-        };
-      });
-      currentFoods = [...currentFoods, ...usdaFoods];
-    }
-  } catch(e) {
-    console.log('Online fetch failed; used local DB fallback.');
-  }
+  
+  currentFoods = localFoodDB.filter(f => f.name.includes(q));
 
   if(!currentFoods.length){
-    $('foodSearchStatus').textContent = 'غذایی با این نام یافت نشد. می‌توانید با نام ساده‌تری جست‌وجو کنید.';
+    $('foodSearchStatus').textContent = 'غذایی در پایگاه پیدا نشد. واژه دیگری امتحان کنید.';
     return;
   }
 
-  $('foodSearchStatus').textContent = `${faNum(currentFoods.length)} نتیجه آماده نمایش است:`;
+  $('foodSearchStatus').textContent = `${faNum(currentFoods.length)} نتیجه آماده نمایش:`;
   $('foodResults').innerHTML = currentFoods.map((f, i) => `
     <article class="food">
       <b>${esc(f.name)}</b>
-      <small>منبع: ${esc(f.source)}</small>
-      <div class="macro">هر ۱۰۰ گرم: ${faNum(Math.round(f.cal))} کیلوکالری · پروتئین: ${faNum(f.protein)}g · چربی: ${faNum(f.fat)}g</div>
-      <button class="btn soft" style="margin-top:8px;width:100%" onclick="addFood(${i})">ثبت در وعده امروز</button>
+      <div class="macro" style="margin:5px 0">هر ۱۰۰ گرم: ${faNum(Math.round(f.cal))} kcal · پروتئین: ${faNum(f.protein)}g · چربی: ${faNum(f.fat)}g</div>
+      <button class="btn soft" style="margin-top:6px;width:100%" onclick="addFood(${i})">＋ افزودن به وعده امروز</button>
     </article>
   `).join('');
 }
@@ -439,7 +495,7 @@ async function searchFoods(){
 function addFood(i){
   let f = currentFoods[i];
   let grams = Number($('foodGrams').value) || 100;
-  if(grams <= 0 || grams > 5000){ toast('وزن غذا نامعتبر است'); return; }
+  if(grams <= 0){ toast('وزن غذا نامعتبر است'); return; }
 
   let factor = grams / 100;
   let day = $('diaryDay').value || todayISO();
@@ -449,4 +505,113 @@ function addFood(i){
     name: f.name,
     grams: grams,
     cal: +(f.cal * factor).toFixed(1),
-    protein: +(f.protei
+    protein: +(f.protein * factor).toFixed(1),
+    carbs: +(f.carbs * factor).toFixed(1),
+    fat: +(f.fat * factor).toFixed(1)
+  });
+
+  save();
+  renderDiary();
+  renderHome();
+  toast('غذا اضافه شد');
+}
+
+function makePlan(){
+  let budget = $('planBudget').value;
+  let goal = $('planGoal').value;
+
+  let meals = [
+    ['صبحانه', 'نان سنگک، پنیر کم‌چرب و ۲ عدد گردو'],
+    ['ناهار', 'عدس‌پلو کم‌روغن همراه با سالاد یا سینه مرغ گریل'],
+    ['میان‌وعده', 'یک عدد میوه (سیب/موز)'],
+    ['شام', 'سیب‌زمینی آب‌پز و تخم‌مرغ']
+  ];
+
+  $('planOutput').innerHTML = `
+    <div class="notice green">الگوی روزانه برای «${esc(goal)}»:</div>
+    <div class="list" style="margin-top:10px">
+      ${meals.map(m => `<div class="item"><div><b>${m[0]}</b><small>${m[1]}</small></div></div>`).join('')}
+    </div>
+  `;
+}
+
+function suggestMeals(){
+  let raw = ($('ingredients').value || '').toLowerCase();
+  if(!raw.trim()){ toast('مواد موجود را وارد کنید'); return; }
+
+  let recipes = [
+    { name: 'خوراک عدسی سنتی', keys: ['عدس'], desc: 'عدس پخته همراه با ادویه ملایم' },
+    { name: 'سینه مرغ بخارپز', keys: ['مرغ'], desc: 'فیله مرغ سالم با کمترین میزان روغن' },
+    { name: 'سیب‌زمینی و تخم‌مرغ آب‌پز', keys: ['سیب زمینی', 'تخم'], desc: 'وعده ساده، مغذی و با هضم راحت' }
+  ];
+
+  let matches = recipes.filter(r => r.keys.some(k => raw.includes(k)));
+
+  if(!matches.length){
+    $('mealOutput').innerHTML = '<div class="notice">پیشنهادی متناسب با این مواد پیدا نشد.</div>';
+    return;
+  }
+
+  $('mealOutput').innerHTML = matches.map(m => `
+    <div class="item" style="margin-top:8px">
+      <div><b>🍽 ${m.name}</b><small>${m.desc}</small></div>
+    </div>
+  `).join('');
+}
+
+function addWeight(){
+  let w = Number($('weightLog').value);
+  if(!w || w < 20 || w > 300){ toast('وزن نامعتبر است'); return; }
+  data.weights = data.weights || [];
+  data.weights.push({ date: todayISO(), weight: w });
+  if(data.profile) data.profile.weight = w;
+  save();
+  $('weightLog').value = '';
+  fillProfile();
+  renderProgress();
+  renderHome();
+  toast('وزن ثبت شد');
+}
+
+function renderProgress(){
+  let ws = data.weights || [];
+  $('weightHistory').innerHTML = ws.length ? ws.slice(-5).reverse().map(x => `
+    <div class="item"><b>${faNum(x.weight)} کیلوگرم</b><small>${jalali(x.date)}</small></div>
+  `).join('') : '<div class="empty">هنوز وزنی ثبت نشده است.</div>';
+
+  let days = Array.from({length:7}, (_,i) => {
+    let d = new Date();
+    d.setDate(d.getDate() - 6 + i);
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  });
+  
+  let vals = days.map(d => diaryFor(d).reduce((a,x) => a + (Number(x.cal)||0), 0));
+  let max = Math.max(1, ...vals);
+  
+  $('calorieChart').innerHTML = vals.map((v, i) => `
+    <div class="chart-col">
+      <i style="height:${Math.max(4, Math.round((v/max)*85))}%"></i>
+      <small>${jalali(days[i]).split(' ')[0]}</small>
+    </div>
+  `).join('');
+}
+
+function exportData(){
+  let blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  let url = URL.createObjectURL(blob);
+  let a = document.createElement('a');
+  a.href = url;
+  a.download = `nutrix-data.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// اجرای اولیه
+fillProfile();
+fillHealth();
+renderHome();
+renderDiary();
+renderProgress();
+</script>
+</body>
+</html>
